@@ -1,0 +1,125 @@
+{
+  "slug": "arrays-and-indexing-from-zero",
+  "title": "Arrays and Indexing from Zero",
+  "summary": "Store a list of same-type values in an array, reach each one with an index starting at 0, and walk the list with a loop.",
+  "estimatedMinutes": 9,
+  "idea": {
+    "paragraphs": [
+      "An array stores several values of the same type under one name. `int scores[4] = {8, 10, 7, 9};` creates four integer slots. You reach a slot by writing its index in square brackets: `scores[0]`.",
+      "C indexes arrays from 0, not 1. In an array of 4 elements, valid indexes are 0, 1, 2, and 3. The last index is always the size minus one. Using an index outside that range is invalid and can corrupt memory.",
+      "A loop is the natural way to visit every element. Starting the index at 0 and running while `i < size` visits each slot exactly once. You can pass an array and its element count to a function."
+    ],
+    "workedExample": {
+      "filename": "main.c",
+      "code": "#include <stdio.h>\n\nint main(void) {\n    int scores[4] = {8, 10, 7, 9};\n    int total = 0;\n    for (int i = 0; i < 4; i++) {\n        total += scores[i];\n        printf(\"index %d: %d\\n\", i, scores[i]);\n    }\n    printf(\"Total: %d\\n\", total);\n    return 0;\n}",
+      "output": "index 0: 8\nindex 1: 10\nindex 2: 7\nindex 3: 9\nTotal: 34\n"
+    },
+    "traceTable": {
+      "caption": "Trace of the array loop",
+      "headers": [
+        "i",
+        "scores[i]",
+        "total after",
+        "printed line"
+      ],
+      "rows": [
+        [
+          "0",
+          "8",
+          "8",
+          "index 0: 8"
+        ],
+        [
+          "1",
+          "10",
+          "18",
+          "index 1: 10"
+        ],
+        [
+          "2",
+          "7",
+          "25",
+          "index 2: 7"
+        ],
+        [
+          "3",
+          "9",
+          "34",
+          "index 3: 9"
+        ],
+        [
+          "4",
+          "loop ends",
+          "34",
+          "Total: 34"
+        ]
+      ]
+    },
+    "note": "The first slot is index 0. For an array of `size` elements, the last valid index is `size - 1`."
+  },
+  "predict": {
+    "question": "In the worked example, which element does `scores[1]` refer to?",
+    "options": [
+      {
+        "id": "second",
+        "label": "The second element, 10."
+      },
+      {
+        "id": "first",
+        "label": "The first element, 8."
+      },
+      {
+        "id": "index",
+        "label": "The index number 1 itself."
+      }
+    ]
+  },
+  "apply": {
+    "prompt": "The starter program reads up to five numbers and calls `arraySum` to add them. `arraySum` has a bug: it starts its loop at the wrong index and misses one value. Find and fix the bug so the program prints the sum of all the numbers. For input `4` followed by `8 10 7 9`, the output is `Sum: 34`.",
+    "starterCode": "#include <stdio.h>\n\nint arraySum(int values[], int count) {\n    int total = 0;\n    for (int i = 1; i < count; i++) {\n        total += values[i];\n    }\n    return total;\n}\n\nint main(void) {\n    int n;\n    if (scanf(\"%d\", &n) != 1 || n < 1 || n > 5) {\n        return 0;\n    }\n    int values[5];\n    for (int i = 0; i < n; i++) {\n        if (scanf(\"%d\", &values[i]) != 1) {\n            return 0;\n        }\n    }\n    printf(\"Sum: %d\\n\", arraySum(values, n));\n    return 0;\n}",
+    "runInput": "4\n8 10 7 9\n",
+    "hints": [
+      "Which index holds the first value in a C array?",
+      "The loop starts at 1, so `values[0]` is never added. Where should `i` begin if you want every element?",
+      "Change the starting value in the `for` loop inside `arraySum` so it begins at index 0."
+    ]
+  },
+  "explain": {
+    "question": "For `int scores[4]`, why is using `scores[4]` a problem?",
+    "options": [
+      {
+        "id": "bounds",
+        "label": "Valid indexes are 0 through 3, so index 4 is outside the array."
+      },
+      {
+        "id": "fourth",
+        "label": "Index 4 is the fourth element, so it is fine."
+      },
+      {
+        "id": "onebased",
+        "label": "Arrays start at index 1, so index 4 is the third element."
+      }
+    ]
+  },
+  "review": {
+    "source": {
+      "slug": "writing-your-own-functions",
+      "title": "Writing Your Own Functions"
+    },
+    "question": "What does the header `int arraySum(int values[], int count)` tell you about the function?",
+    "options": [
+      {
+        "id": "takes-array",
+        "label": "It takes an array of integers and a count, and returns an integer."
+      },
+      {
+        "id": "variable",
+        "label": "It declares an integer variable named `arraySum`."
+      },
+      {
+        "id": "returns-array",
+        "label": "It returns an array of integers."
+      }
+    ]
+  }
+}

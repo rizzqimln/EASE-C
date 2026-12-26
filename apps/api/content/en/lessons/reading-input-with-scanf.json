@@ -1,0 +1,89 @@
+{
+  "slug": "reading-input-with-scanf",
+  "title": "Reading Input with scanf",
+  "summary": "Read a typed value from the keyboard with scanf, pass the variable address with &, and check that the read worked.",
+  "estimatedMinutes": 9,
+  "idea": {
+    "paragraphs": [
+      "Programs become more useful when they respond to input. `scanf` reads text from standard input and converts it using a format specifier. `%d` reads a whole number, just as it prints one with `printf`.",
+      "`scanf(\"%d\", &cups)` needs the address of the variable, not its value. The `&` operator means \"address of\", so `&cups` tells `scanf` where to store the number.",
+      "`scanf` returns how many values it converted. Checking `scanf(\"%d\", &cups) == 1` lets you continue only when a number was actually read. In these lessons, Run supplies a sample input for you."
+    ],
+    "workedExample": {
+      "filename": "main.c",
+      "input": "3\n",
+      "code": "#include <stdio.h>\n\nint main(void) {\n    int cups = 0;\n    printf(\"How many cups? \");\n    if (scanf(\"%d\", &cups) == 1) {\n        printf(\"You logged %d cups.\\n\", cups);\n    }\n    return 0;\n}",
+      "output": "How many cups? You logged 3 cups.\n"
+    },
+    "note": "`printf` sends a value out; `scanf` writes a value in, so `scanf` needs an address such as `&cups`."
+  },
+  "predict": {
+    "question": "If the user types `3` and presses Enter, what appears after the prompt `How many cups? `?",
+    "options": [
+      {
+        "id": "three",
+        "label": "`You logged 3 cups.`"
+      },
+      {
+        "id": "zero",
+        "label": "`You logged 0 cups.`"
+      },
+      {
+        "id": "nothing",
+        "label": "Nothing, because the prompt has no new line."
+      }
+    ]
+  },
+  "apply": {
+    "prompt": "The starter program reads a whole number and prints next year's value. It does not compile because the `scanf` call is missing something. Fix it so the program prints `Next year: ` followed by the input plus 1.",
+    "starterCode": "#include <stdio.h>\n\nint main(void) {\n    int age;\n    printf(\"Age: \");\n    scanf(\"%d\", age);\n    printf(\"Next year: %d\\n\", age + 1);\n    return 0;\n}",
+    "runInput": "17\n",
+    "hints": [
+      "What does `scanf` need so it can put the number into `age`?",
+      "The variable `age` holds a value. `scanf` needs the place in memory where that value lives.",
+      "Pass the address of `age` to `scanf` instead of its value. The second argument should use `&age`."
+    ]
+  },
+  "explain": {
+    "question": "Why does `scanf` need `&cups` while `printf` can use just `cups`?",
+    "options": [
+      {
+        "id": "address",
+        "label": "`scanf` must store into the variable's memory, so it needs the address. `printf` only reads the value."
+      },
+      {
+        "id": "prints",
+        "label": "`printf` prints the variable's address instead of its value."
+      },
+      {
+        "id": "convert",
+        "label": "The `&` symbol converts the number into text for `scanf`."
+      },
+      {
+        "id": "optional",
+        "label": "`&` is optional in both functions."
+      }
+    ]
+  },
+  "review": {
+    "source": {
+      "slug": "variables-and-integer-types",
+      "title": "Variables and Integer Types"
+    },
+    "question": "Which line correctly declares an integer variable named `pages` and gives it the value 24?",
+    "options": [
+      {
+        "id": "correct",
+        "label": "`int pages = 24;`"
+      },
+      {
+        "id": "swapped",
+        "label": "`pages = int 24;`"
+      },
+      {
+        "id": "missing-name",
+        "label": "`int = pages 24;`"
+      }
+    ]
+  }
+}

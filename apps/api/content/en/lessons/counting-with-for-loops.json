@@ -1,0 +1,124 @@
+{
+  "slug": "counting-with-for-loops",
+  "title": "Counting with for Loops",
+  "summary": "Put a loop's starting value, condition, and update on one line with for, and avoid off-by-one mistakes at the last pass.",
+  "estimatedMinutes": 8,
+  "idea": {
+    "paragraphs": [
+      "A `for` loop is a compact way to write a counted loop. `for (int i = 1; i <= 5; i++)` has three parts separated by semicolons: where `i` starts, the condition to keep going, and how `i` changes after each pass.",
+      "The condition is checked before every pass. For `i <= 5`, the body runs for 1, 2, 3, 4, and 5, then stops when `i` becomes 6. Choosing `<` or `<=` changes how many passes happen, which is a common off-by-one bug.",
+      "A `for` loop can reuse ideas from earlier lessons inside its body, such as printing, arithmetic, or an `if` decision."
+    ],
+    "workedExample": {
+      "filename": "main.c",
+      "code": "#include <stdio.h>\n\nint main(void) {\n    int total = 0;\n    for (int i = 1; i <= 5; i++) {\n        total += i;\n        printf(\"i=%d total=%d\\n\", i, total);\n    }\n    return 0;\n}",
+      "output": "i=1 total=1\ni=2 total=3\ni=3 total=6\ni=4 total=10\ni=5 total=15\n"
+    },
+    "traceTable": {
+      "caption": "Trace of the for loop",
+      "headers": [
+        "i",
+        "i <= 5",
+        "total after body"
+      ],
+      "rows": [
+        [
+          "1",
+          "true",
+          "1"
+        ],
+        [
+          "2",
+          "true",
+          "3"
+        ],
+        [
+          "3",
+          "true",
+          "6"
+        ],
+        [
+          "4",
+          "true",
+          "10"
+        ],
+        [
+          "5",
+          "true",
+          "15"
+        ],
+        [
+          "6",
+          "false",
+          "loop ends"
+        ]
+      ]
+    },
+    "note": "Check the boundary value by hand. Ask whether the last number you want is allowed by the condition."
+  },
+  "predict": {
+    "question": "How many lines does the `for` loop in the worked example print?",
+    "options": [
+      {
+        "id": "five",
+        "label": "5 lines, for i = 1 through 5."
+      },
+      {
+        "id": "six",
+        "label": "6 lines, for i = 1 through 6."
+      },
+      {
+        "id": "four",
+        "label": "4 lines, for i = 1 through 4."
+      }
+    ]
+  },
+  "apply": {
+    "prompt": "The starter program should print the numbers from 1 through `n`, one per line, then a line saying whether `n` is even or odd. It has two bugs: the loop skips the last number, and the even/odd test is backwards. Fix both. For input `4`, the last line must be `4 is even`.",
+    "starterCode": "#include <stdio.h>\n\nint main(void) {\n    int n;\n    if (scanf(\"%d\", &n) != 1) {\n        return 0;\n    }\n    for (int i = 1; i < n; i++) {\n        printf(\"%d\\n\", i);\n    }\n    if (n % 2 == 1) {\n        printf(\"%d is even\\n\", n);\n    } else {\n        printf(\"%d is odd\\n\", n);\n    }\n    return 0;\n}",
+    "runInput": "3\n",
+    "hints": [
+      "Read `for (int i = 1; i < n; i++)` carefully. Which number that should be printed never satisfies the condition?",
+      "The loop should include `n`. Also, an even number has remainder 0 when divided by 2, not remainder 1.",
+      "Change the loop condition so `i` can equal `n`, and make the condition after `if` check that `n % 2` equals 0."
+    ]
+  },
+  "explain": {
+    "question": "Why does changing `i <= n` to `i < n` break the output for input `4`?",
+    "options": [
+      {
+        "id": "stops3",
+        "label": "The loop stops at 3, so 4 is never printed."
+      },
+      {
+        "id": "never",
+        "label": "The loop never runs at all."
+      },
+      {
+        "id": "twice",
+        "label": "It prints 4 twice."
+      }
+    ]
+  },
+  "review": {
+    "source": {
+      "slug": "repeating-work-with-while-loops",
+      "title": "Repeating Work with while Loops"
+    },
+    "question": "In a `while` loop counting down from 5, which line prevents an endless loop?",
+    "options": [
+      {
+        "id": "decrement",
+        "label": "`count--;` inside the loop body"
+      },
+      {
+        "id": "printf",
+        "label": "`printf(\"%d\\n\", count);`"
+      },
+      {
+        "id": "declare",
+        "label": "`int count = 5;` before the loop"
+      }
+    ]
+  }
+}

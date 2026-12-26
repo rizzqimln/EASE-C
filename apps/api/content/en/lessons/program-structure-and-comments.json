@@ -1,0 +1,84 @@
+{
+  "slug": "program-structure-and-comments",
+  "title": "Program Structure and Comments",
+  "summary": "See how a C file is organized, what braces and semicolons do, and how comments let you leave notes for people.",
+  "estimatedMinutes": 7,
+  "idea": {
+    "paragraphs": [
+      "A C file has a few predictable parts. The `#include` line brings in declarations, `int main(void)` marks where the program starts, and a pair of braces `{ }` groups the statements that belong to `main`.",
+      "Each statement inside `main` ends with a semicolon. The compiler mostly ignores spacing, so indentation is for humans. Braces show which lines belong together.",
+      "Comments are notes for people. `//` comments run to the end of the line. `/* ... */` comments can span several lines. The compiler skips them."
+    ],
+    "workedExample": {
+      "filename": "main.c",
+      "code": "/* Prints a small study banner. */\n#include <stdio.h>\n\nint main(void) {\n    // One statement per line is easy to read.\n    printf(\"C starts here.\\n\");\n    printf(\"One step at a time.\\n\");\n    return 0;\n}",
+      "output": "C starts here.\nOne step at a time.\n"
+    },
+    "note": "Braces group statements, semicolons end them, and comments explain the code to the next person who reads it."
+  },
+  "predict": {
+    "question": "Which part of this program does the computer ignore when it runs?",
+    "options": [
+      {
+        "id": "comment",
+        "label": "The comment after `//`"
+      },
+      {
+        "id": "include",
+        "label": "`#include <stdio.h>`"
+      },
+      {
+        "id": "output",
+        "label": "Both `printf` lines"
+      }
+    ]
+  },
+  "apply": {
+    "prompt": "The starter file should print this three-line checklist:\n`Plan the step.`\n`Write the code.`\n`Check the output.`\nFix the missing semicolon, add the missing line, and add a short comment above `main` that describes the program.",
+    "starterCode": "#include <stdio.h>\n\nint main(void) {\n    printf(\"Plan the step.\\n\")\n    printf(\"Write the code.\\n\");\n    // Add the third printed line here.\n    return 0;\n}",
+    "runInput": "",
+    "hints": [
+      "Count the statements inside `main`. Does each one end the way a C statement must end?",
+      "You need one `printf` for each checklist line. The third line is missing.",
+      "Add a semicolon after the first `printf`, add a third `printf` for `Check the output.`, and write a `//` comment above `int main(void)`."
+    ]
+  },
+  "explain": {
+    "question": "What happens if you put a comment between two statements inside `main`?",
+    "options": [
+      {
+        "id": "ignored",
+        "label": "The compiler ignores the comment and runs both statements."
+      },
+      {
+        "id": "deletes",
+        "label": "The compiler treats the next statement as part of the comment."
+      },
+      {
+        "id": "prints",
+        "label": "The comment is printed in the program output."
+      }
+    ]
+  },
+  "review": {
+    "source": {
+      "slug": "reading-compiler-messages",
+      "title": "Reading Compiler Messages"
+    },
+    "question": "A compiler message points to line 4 and says `expected ';'`. What should you check first?",
+    "options": [
+      {
+        "id": "semicolon",
+        "label": "The end of line 4 and the line just before it for a missing semicolon."
+      },
+      {
+        "id": "delete",
+        "label": "Delete line 4 completely."
+      },
+      {
+        "id": "header",
+        "label": "Remove `#include <stdio.h>` from the top of the file."
+      }
+    ]
+  }
+}

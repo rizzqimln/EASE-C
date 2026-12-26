@@ -1,0 +1,97 @@
+{
+  "slug": "addresses-and-the-address-operator",
+  "title": "Addresses and the Address Operator",
+  "summary": "See what a pointer stores, take a variable's address with &, and change the value it points to with *.",
+  "estimatedMinutes": 10,
+  "idea": {
+    "paragraphs": [
+      "Every variable lives in a box in memory, and every box has an address. The `&` operator asks for the address of a variable: `&steps` means \"the address where `steps` lives\".",
+      "A pointer is a variable whose value is an address. `int *where = &steps;` declares a pointer named `where` that can hold the address of an `int`. Read `int *` as \"pointer to int\".",
+      "Use `*` in front of a pointer to reach the box it points to. `*where` is the value inside `steps`. Writing `*where = 20;` changes `steps`, because both names refer to the same box.",
+      "Two different assignments look similar but do different jobs: `where = &other;` changes which box the pointer points to, while `*where = 20;` changes the value inside the box it already points to."
+    ],
+    "workedExample": {
+      "filename": "main.c",
+      "code": "#include <stdio.h>\n\nint main(void) {\n    int steps = 12;\n    int *where = &steps;\n    printf(\"steps = %d\\n\", steps);\n    printf(\"*where = %d\\n\", *where);\n    *where = 20;\n    printf(\"steps now = %d\\n\", steps);\n    return 0;\n}",
+      "output": "steps = 12\n*where = 12\nsteps now = 20\n"
+    },
+    "diagram": {
+      "caption": "A pointer stores the address of another box",
+      "lines": [
+        "Before:",
+        "  steps  [ 12 ]  <-- where points to this box",
+        "  where  [ &steps ]",
+        "",
+        "After *where = 20;",
+        "  steps  [ 20 ]  <-- same box, new value",
+        "  where  [ &steps ]  (still points to steps)"
+      ]
+    },
+    "note": "Draw the boxes and arrows. If an assignment changes an arrow, it changes the pointer. If it changes a number inside a box, it changes the value."
+  },
+  "predict": {
+    "question": "Using the diagram, what is stored inside the pointer `where`?",
+    "options": [
+      {
+        "id": "address",
+        "label": "The address of `steps`."
+      },
+      {
+        "id": "twelve",
+        "label": "The number 12, copied from `steps`."
+      },
+      {
+        "id": "copy",
+        "label": "A separate box that never affects `steps`."
+      }
+    ]
+  },
+  "apply": {
+    "prompt": "Complete the starter program. Read an integer into `score`, store the address of `score` in a pointer named `spot`, and then use `*spot` to add 5 to the score. Print `Original: ` before the change and `Updated: ` after it. For input `10`, the output is `Original: 10` and `Updated: 15`.",
+    "starterCode": "#include <stdio.h>\n\nint main(void) {\n    int score;\n    if (scanf(\"%d\", &score) != 1) {\n        return 0;\n    }\n    // Declare int *spot and point it at score.\n    printf(\"Original: %d\\n\", score);\n    // Add 5 to the value spot points to.\n    printf(\"Updated: %d\\n\", score);\n    return 0;\n}",
+    "runInput": "10\n",
+    "hints": [
+      "Which operator gives you the address of `score`?",
+      "Declare `int *spot` and initialize it with the address of `score` before printing `Original`. Then use `*spot` to reach the value inside `score`.",
+      "After the `Original` line, add 5 to the value `spot` points to using `*spot += 5;`. Do not add 5 to `score` directly in that line."
+    ]
+  },
+  "explain": {
+    "question": "What happens if you write `where = 25;` instead of `*where = 25;`?",
+    "options": [
+      {
+        "id": "repoint",
+        "label": "`where` is given the value 25 as an address, and `steps` keeps its old value."
+      },
+      {
+        "id": "change",
+        "label": "`steps` becomes 25 and `where` still points to it."
+      },
+      {
+        "id": "compile",
+        "label": "The program will not compile because pointers cannot be reassigned."
+      }
+    ]
+  },
+  "review": {
+    "source": {
+      "slug": "strings-as-character-arrays",
+      "title": "Strings as Character Arrays"
+    },
+    "question": "What is stored at the end of a C string in a `char` array?",
+    "options": [
+      {
+        "id": "null",
+        "label": "A null character, `'\\0'`."
+      },
+      {
+        "id": "space",
+        "label": "A space character."
+      },
+      {
+        "id": "newline",
+        "label": "A newline character."
+      }
+    ]
+  }
+}

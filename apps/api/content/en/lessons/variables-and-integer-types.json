@@ -1,0 +1,84 @@
+{
+  "slug": "variables-and-integer-types",
+  "title": "Variables and Integer Types",
+  "summary": "Store whole numbers in named variables, declare them with int, and print their values with %d.",
+  "estimatedMinutes": 8,
+  "idea": {
+    "paragraphs": [
+      "A variable is a named box in memory that holds a value. In C you declare the box before you use it. `int warmup = 12;` creates an integer variable named `warmup` and puts 12 inside it.",
+      "`int` holds whole numbers: positive, negative, or zero. Use the `%d` placeholder inside a `printf` format string and pass the variable after it: `printf(\"%d\\n\", warmup);`.",
+      "The `=` sign is assignment. It stores the value on the right into the variable on the left. Later you can change it: `total = warmup + practice;`."
+    ],
+    "workedExample": {
+      "filename": "main.c",
+      "code": "#include <stdio.h>\n\nint main(void) {\n    int warmup = 12;\n    int practice = 18;\n    int total = warmup + practice;\n    printf(\"Warm-up: %d minutes\\n\", warmup);\n    printf(\"Practice: %d minutes\\n\", practice);\n    printf(\"Total: %d minutes\\n\", total);\n    return 0;\n}",
+      "output": "Warm-up: 12 minutes\nPractice: 18 minutes\nTotal: 30 minutes\n"
+    },
+    "note": "Declare a variable with its type before you use it, then match each `%d` with one integer value."
+  },
+  "predict": {
+    "question": "Using the worked example, what does the program print on the `Total:` line?",
+    "options": [
+      {
+        "id": "thirty",
+        "label": "`Total: 30 minutes`"
+      },
+      {
+        "id": "twelve",
+        "label": "`Total: 12 minutes`"
+      },
+      {
+        "id": "join",
+        "label": "`Total: 1218 minutes`"
+      }
+    ]
+  },
+  "apply": {
+    "prompt": "The starter program should print:\n`Pages: 24`\n`Days: 6`\n`Pages per day: 4`\nThe program is missing the type on two variables, so it will not compile. Add what is missing and keep the arithmetic.",
+    "starterCode": "#include <stdio.h>\n\nint main(void) {\n    pages = 24;\n    days = 6;\n    int perDay = pages / days;\n    printf(\"Pages: %d\\n\", pages);\n    printf(\"Days: %d\\n\", days);\n    printf(\"Pages per day: %d\\n\", perDay);\n    return 0;\n}",
+    "runInput": "",
+    "hints": [
+      "Look at the first two lines inside `main`. Compare them with the line that declares `perDay`.",
+      "Only `perDay` has a type in front of it. What keyword is missing before `pages` and `days`?",
+      "Add the missing type keyword in front of `pages` and `days`. The rest of each declaration is already correct."
+    ]
+  },
+  "explain": {
+    "question": "Why must `pages` have a type such as `int` before the program uses it?",
+    "options": [
+      {
+        "id": "type",
+        "label": "The type tells the compiler how to store the value and which operations make sense."
+      },
+      {
+        "id": "newline",
+        "label": "The type adds a new line after the value when it is printed."
+      },
+      {
+        "id": "semicolon",
+        "label": "The type replaces the need for a semicolon."
+      }
+    ]
+  },
+  "review": {
+    "source": {
+      "slug": "reading-compiler-messages",
+      "title": "Reading Compiler Messages"
+    },
+    "question": "A compiler message says `'total' undeclared`. What is the most likely cause?",
+    "options": [
+      {
+        "id": "undeclared",
+        "label": "The name is misspelled or used before it is declared."
+      },
+      {
+        "id": "semicolon",
+        "label": "A semicolon is missing at the end of the program."
+      },
+      {
+        "id": "header",
+        "label": "The file is missing `return 0;`."
+      }
+    ]
+  }
+}

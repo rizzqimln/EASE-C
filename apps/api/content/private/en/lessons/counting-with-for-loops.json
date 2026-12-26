@@ -1,0 +1,52 @@
+{
+  "slug": "counting-with-for-loops",
+  "answers": {
+    "predict": {
+      "correct": "five",
+      "feedback": {
+        "five": "Correct. The condition `i <= 5` is true for 1, 2, 3, 4, and 5. It becomes false when `i` reaches 6.",
+        "six": "Not quite. When `i` becomes 6, `6 <= 5` is false, so the body is skipped.",
+        "four": "Not quite. 5 is still less than or equal to 5, so there is one more pass."
+      }
+    },
+    "explain": {
+      "correct": "stops3",
+      "feedback": {
+        "stops3": "Correct. With `<`, the condition is false as soon as `i` reaches 4, so the last number is skipped.",
+        "never": "Not quite. `1 < 4` is true, so the loop runs for 1, 2, and 3.",
+        "twice": "Not quite. A `<` condition can only remove the last pass, not add one."
+      }
+    },
+    "review": {
+      "correct": "decrement",
+      "feedback": {
+        "decrement": "Correct. It moves `count` toward 0, so the condition eventually becomes false.",
+        "printf": "Not quite. Printing does not change `count`.",
+        "declare": "Not quite. That sets the starting value once. It must change inside the loop to reach the end."
+      }
+    }
+  },
+  "tests": [
+    {
+      "input": "4\n",
+      "expectedOutput": "1\n2\n3\n4\n4 is even\n",
+      "hidden": false
+    },
+    {
+      "input": "3\n",
+      "expectedOutput": "1\n2\n3\n3 is odd\n",
+      "hidden": false
+    },
+    {
+      "input": "1\n",
+      "expectedOutput": "1\n1 is odd\n",
+      "hidden": true
+    },
+    {
+      "input": "6\n",
+      "expectedOutput": "1\n2\n3\n4\n5\n6\n6 is even\n",
+      "hidden": true
+    }
+  ],
+  "referenceSolution": "#include <stdio.h>\n\nint main(void) {\n    int n;\n    if (scanf(\"%d\", &n) != 1) {\n        return 0;\n    }\n    for (int i = 1; i <= n; i++) {\n        printf(\"%d\\n\", i);\n    }\n    if (n % 2 == 0) {\n        printf(\"%d is even\\n\", n);\n    } else {\n        printf(\"%d is odd\\n\", n);\n    }\n    return 0;\n}"
+}

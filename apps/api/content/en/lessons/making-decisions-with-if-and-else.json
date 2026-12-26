@@ -1,0 +1,84 @@
+{
+  "slug": "making-decisions-with-if-and-else",
+  "title": "Making Decisions with if and else",
+  "summary": "Compare values with == and >=, run code only when a condition is true, and choose between two branches with if and else.",
+  "estimatedMinutes": 9,
+  "idea": {
+    "paragraphs": [
+      "An `if` statement asks a yes-or-no question. If the condition is true, the statements inside its braces run. If it is false, they are skipped.",
+      "Add an `else` branch when something different should happen in the false case. Exactly one of the two branches runs. C treats zero as false and any non-zero value as true.",
+      "Use two equals signs, `==`, to compare values. A single `=` assigns a value. Writing `if (minutes = 15)` stores 15 and then treats the condition as true, which is rarely what you want."
+    ],
+    "workedExample": {
+      "filename": "main.c",
+      "code": "#include <stdio.h>\n\nint main(void) {\n    int minutes = 25;\n    if (minutes >= 20) {\n        printf(\"Goal reached\\n\");\n    } else {\n        printf(\"Keep going\\n\");\n    }\n    return 0;\n}",
+      "output": "Goal reached\n"
+    },
+    "note": "`=` stores a value; `==` compares two values. Check which one your condition needs."
+  },
+  "predict": {
+    "question": "In the worked example, what prints if `minutes` starts at 15 instead of 25?",
+    "options": [
+      {
+        "id": "else",
+        "label": "`Keep going`"
+      },
+      {
+        "id": "if",
+        "label": "`Goal reached`"
+      },
+      {
+        "id": "both",
+        "label": "Both lines print, one after the other."
+      }
+    ]
+  },
+  "apply": {
+    "prompt": "The starter program should read `minutes` and print `Enough for today` when the value is at least 15, and `Add a little more` otherwise. The condition currently uses the wrong operator. Fix it.",
+    "starterCode": "#include <stdio.h>\n\nint main(void) {\n    int minutes;\n    printf(\"Minutes: \");\n    if (scanf(\"%d\", &minutes) != 1) {\n        return 0;\n    }\n    if (minutes = 15) {\n        printf(\"Enough for today\\n\");\n    } else {\n        printf(\"Add a little more\\n\");\n    }\n    return 0;\n}",
+    "runInput": "9\n",
+    "hints": [
+      "Read the condition after `if` carefully. Is it storing 15 or comparing with 15?",
+      "You need a comparison that is true when `minutes` is 15 or more. Check both the operator and the number.",
+      "Replace the single `=` in the condition with `>=`."
+    ]
+  },
+  "explain": {
+    "question": "What would the broken condition `if (minutes = 15)` do in C?",
+    "options": [
+      {
+        "id": "assign",
+        "label": "It stores 15 in `minutes`, and the condition counts as true because 15 is not zero."
+      },
+      {
+        "id": "compare",
+        "label": "It compares `minutes` with 15 without changing `minutes`."
+      },
+      {
+        "id": "compile",
+        "label": "It stops the program from compiling because `=` is not allowed inside `if`."
+      }
+    ]
+  },
+  "review": {
+    "source": {
+      "slug": "reading-input-with-scanf",
+      "title": "Reading Input with scanf"
+    },
+    "question": "Which `scanf` call correctly reads a whole number into an integer variable named `score`?",
+    "options": [
+      {
+        "id": "correct",
+        "label": "`scanf(\"%d\", &score);`"
+      },
+      {
+        "id": "no-amp",
+        "label": "`scanf(\"%d\", score);`"
+      },
+      {
+        "id": "order",
+        "label": "`scanf(&score, \"%d\");`"
+      }
+    ]
+  }
+}

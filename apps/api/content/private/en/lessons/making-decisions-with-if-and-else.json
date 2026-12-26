@@ -1,0 +1,52 @@
+{
+  "slug": "making-decisions-with-if-and-else",
+  "answers": {
+    "predict": {
+      "correct": "else",
+      "feedback": {
+        "else": "Correct. 15 is not at least 20, so the condition is false and the `else` branch runs.",
+        "if": "Not quite. `>= 20` is false for 15, so the `if` body is skipped.",
+        "both": "Not quite. An `if` with an `else` runs exactly one of the two branches."
+      }
+    },
+    "explain": {
+      "correct": "assign",
+      "feedback": {
+        "assign": "Correct. `=` assigns. An assignment used as a condition is true whenever the stored value is not zero.",
+        "compare": "Not quite. That is what `==` does. A single `=` stores a value.",
+        "compile": "Not quite. C allows assignment inside a condition. That is exactly why the bug is easy to miss."
+      }
+    },
+    "review": {
+      "correct": "correct",
+      "feedback": {
+        "correct": "Correct. `%d` reads an integer and `&score` gives `scanf` the address to store it.",
+        "no-amp": "Not quite. Without `&`, `scanf` receives the current value of `score` instead of its address.",
+        "order": "Not quite. The format string comes first, then the address."
+      }
+    }
+  },
+  "tests": [
+    {
+      "input": "15\n",
+      "expectedOutput": "Minutes: Enough for today\n",
+      "hidden": false
+    },
+    {
+      "input": "9\n",
+      "expectedOutput": "Minutes: Add a little more\n",
+      "hidden": false
+    },
+    {
+      "input": "60\n",
+      "expectedOutput": "Minutes: Enough for today\n",
+      "hidden": true
+    },
+    {
+      "input": "-2\n",
+      "expectedOutput": "Minutes: Add a little more\n",
+      "hidden": true
+    }
+  ],
+  "referenceSolution": "#include <stdio.h>\n\nint main(void) {\n    int minutes;\n    printf(\"Minutes: \");\n    if (scanf(\"%d\", &minutes) != 1) {\n        return 0;\n    }\n    if (minutes >= 15) {\n        printf(\"Enough for today\\n\");\n    } else {\n        printf(\"Add a little more\\n\");\n    }\n    return 0;\n}"
+}

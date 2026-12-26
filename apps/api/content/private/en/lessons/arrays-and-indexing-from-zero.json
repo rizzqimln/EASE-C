@@ -1,0 +1,52 @@
+{
+  "slug": "arrays-and-indexing-from-zero",
+  "answers": {
+    "predict": {
+      "correct": "second",
+      "feedback": {
+        "second": "Correct. Indexes start at 0, so index 1 is the second element.",
+        "first": "Not quite. The first element is `scores[0]`.",
+        "index": "Not quite. The brackets select the value stored at that position in the array."
+      }
+    },
+    "explain": {
+      "correct": "bounds",
+      "feedback": {
+        "bounds": "Correct. An array of 4 elements has indexes 0, 1, 2, and 3. Reading or writing outside them is invalid.",
+        "fourth": "Not quite. The fourth element has index 3. Index 4 would be the fifth.",
+        "onebased": "Not quite. C arrays start at index 0."
+      }
+    },
+    "review": {
+      "correct": "takes-array",
+      "feedback": {
+        "takes-array": "Correct. The first parameter is an array of `int`, the second is the count, and the return type is `int`.",
+        "variable": "Not quite. The parentheses mark this as a function definition, not a variable.",
+        "returns-array": "Not quite. The return type at the front is a single `int`."
+      }
+    }
+  },
+  "tests": [
+    {
+      "input": "4\n8 10 7 9\n",
+      "expectedOutput": "Sum: 34\n",
+      "hidden": false
+    },
+    {
+      "input": "1\n5\n",
+      "expectedOutput": "Sum: 5\n",
+      "hidden": false
+    },
+    {
+      "input": "3\n2 4 6\n",
+      "expectedOutput": "Sum: 12\n",
+      "hidden": true
+    },
+    {
+      "input": "5\n1 1 1 1 1\n",
+      "expectedOutput": "Sum: 5\n",
+      "hidden": true
+    }
+  ],
+  "referenceSolution": "#include <stdio.h>\n\nint arraySum(int values[], int count) {\n    int total = 0;\n    for (int i = 0; i < count; i++) {\n        total += values[i];\n    }\n    return total;\n}\n\nint main(void) {\n    int n;\n    if (scanf(\"%d\", &n) != 1 || n < 1 || n > 5) {\n        return 0;\n    }\n    int values[5];\n    for (int i = 0; i < n; i++) {\n        if (scanf(\"%d\", &values[i]) != 1) {\n            return 0;\n        }\n    }\n    printf(\"Sum: %d\\n\", arraySum(values, n));\n    return 0;\n}"
+}

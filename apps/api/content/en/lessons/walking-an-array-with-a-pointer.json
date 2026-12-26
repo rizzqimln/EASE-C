@@ -1,0 +1,100 @@
+{
+  "slug": "walking-an-array-with-a-pointer",
+  "title": "Walking an Array with a Pointer",
+  "summary": "Use a pointer to visit array elements in order, advance it with p++, and know where the one-past-the-end pointer may be used.",
+  "estimatedMinutes": 10,
+  "idea": {
+    "paragraphs": [
+      "An array stores its elements next to each other in memory. In most expressions, an array name becomes a pointer to its first element, so `int *p = steps;` points `p` at `steps[0]`.",
+      "Adding 1 to a pointer does not add one byte. It moves to the next element of that type: `p + 1` points to `steps[1]`. Use `*p` to read the current element, and `p++` to move forward one element.",
+      "You can pass an array to a pointer parameter, such as `int sumWithPointer(int *values, int count)`. Inside the function, start a pointer at `values`, walk `count` elements, and return the accumulated result.",
+      "A pointer one past the last element, `values + count`, is a valid position to hold and compare, but it does not point to an element. Never read `*p` after `p` reaches it."
+    ],
+    "workedExample": {
+      "filename": "main.c",
+      "code": "#include <stdio.h>\n\nint main(void) {\n    int steps[3] = {4, 7, 2};\n    int *p = steps;\n    int total = 0;\n    for (int i = 0; i < 3; i++) {\n        total += *p;\n        printf(\"value=%d total=%d\\n\", *p, total);\n        p++;\n    }\n    printf(\"Final total: %d\\n\", total);\n    return 0;\n}",
+      "output": "value=4 total=4\nvalue=7 total=11\nvalue=2 total=13\nFinal total: 13\n"
+    },
+    "diagram": {
+      "caption": "A pointer walking across an array",
+      "lines": [
+        "steps:  [ 4 ]  [ 7 ]  [ 2 ]   (indexes 0, 1, 2)",
+        "          ^",
+        "          p starts at steps[0]",
+        "",
+        "After one p++:",
+        "steps:  [ 4 ]  [ 7 ]  [ 2 ]",
+        "                 ^",
+        "                 p points to steps[1]",
+        "",
+        "After three visits, p is one past the last element and must not be read."
+      ]
+    },
+    "note": "Move a pointer one element at a time with `p++`. Stop after `count` elements, before you read the position one past the end."
+  },
+  "predict": {
+    "question": "Using the diagram, after the loop has processed 4 and then 7, where does `p` point?",
+    "options": [
+      {
+        "id": "third",
+        "label": "At the value 2, which is `steps[2]`."
+      },
+      {
+        "id": "second",
+        "label": "At the value 7, which is `steps[1]`."
+      },
+      {
+        "id": "past",
+        "label": "One position past the end of the array."
+      }
+    ]
+  },
+  "apply": {
+    "prompt": "Complete the function `sumWithPointer` in the starter program. It receives a pointer to the first element of an array and a count. Walk the array with a pointer instead of square-bracket indexes, adding each value to `total`, then return `total`. `main` reads `count` numbers (1 to 5) and prints `Sum: ` followed by the result. For input `3` followed by `4 7 2`, print `Sum: 13`.",
+    "starterCode": "#include <stdio.h>\n\nint sumWithPointer(int *values, int count) {\n    int total = 0;\n    int *p = values;\n    // Walk count elements using p, adding *p to total each time.\n    return total;\n}\n\nint main(void) {\n    int n;\n    if (scanf(\"%d\", &n) != 1 || n < 1 || n > 5) {\n        return 0;\n    }\n    int values[5];\n    for (int i = 0; i < n; i++) {\n        if (scanf(\"%d\", &values[i]) != 1) {\n            return 0;\n        }\n    }\n    printf(\"Sum: %d\\n\", sumWithPointer(values, n));\n    return 0;\n}",
+    "runInput": "3\n4 7 2\n",
+    "hints": [
+      "Which array element does `p` start on? How many elements must it visit?",
+      "Inside the function, repeat `count` times: add the value `p` points to, then move `p` to the next element.",
+      "Use a loop that runs `count` times. In each pass, add `*p` to `total`, then advance the pointer with `p++`."
+    ]
+  },
+  "explain": {
+    "question": "After the pointer has added the last element, why is it safe to move `p` to one position past the array, but not safe to read `*p` there?",
+    "options": [
+      {
+        "id": "past",
+        "label": "One-past-the-end is allowed as a position to hold and compare, but it is not an element to read."
+      },
+      {
+        "id": "always",
+        "label": "Reading `*p` there is always safe because the array has spare memory."
+      },
+      {
+        "id": "deletes",
+        "label": "Moving `p` past the array deletes the last element."
+      }
+    ]
+  },
+  "review": {
+    "source": {
+      "slug": "passing-pointers-to-functions",
+      "title": "Passing Pointers to Functions"
+    },
+    "question": "What parameter type lets a function change a caller's `int` through a pointer?",
+    "options": [
+      {
+        "id": "intptr",
+        "label": "`int *`"
+      },
+      {
+        "id": "int",
+        "label": "`int`"
+      },
+      {
+        "id": "void",
+        "label": "`void`"
+      }
+    ]
+  }
+}

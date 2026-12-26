@@ -1,0 +1,125 @@
+{
+  "slug": "repeating-work-with-while-loops",
+  "title": "Repeating Work with while Loops",
+  "summary": "Repeat statements with a while loop, check a condition before every pass, and make sure the loop changes something so it can stop.",
+  "estimatedMinutes": 8,
+  "idea": {
+    "paragraphs": [
+      "A `while` loop repeats a block of statements as long as its condition is true. The computer checks the condition first. If it is false at the start, the body runs zero times.",
+      "Something inside the loop must move the condition toward false. In the worked example, `step++` adds 1 to `step` after each pass. Without that update, the same pass repeats forever.",
+      "Use a trace table to follow loop state. Write the value of each variable at the start or end of every pass. Stop when the condition becomes false."
+    ],
+    "workedExample": {
+      "filename": "main.c",
+      "code": "#include <stdio.h>\n\nint main(void) {\n    int step = 1;\n    int total = 0;\n    while (step <= 4) {\n        total += step;\n        printf(\"step %d: total %d\\n\", step, total);\n        step++;\n    }\n    printf(\"Final total: %d\\n\", total);\n    return 0;\n}",
+      "output": "step 1: total 1\nstep 2: total 3\nstep 3: total 6\nstep 4: total 10\nFinal total: 10\n"
+    },
+    "traceTable": {
+      "caption": "Trace of the while loop",
+      "headers": [
+        "step",
+        "step <= 4",
+        "total after body",
+        "printed line"
+      ],
+      "rows": [
+        [
+          "1",
+          "true",
+          "1",
+          "step 1: total 1"
+        ],
+        [
+          "2",
+          "true",
+          "3",
+          "step 2: total 3"
+        ],
+        [
+          "3",
+          "true",
+          "6",
+          "step 3: total 6"
+        ],
+        [
+          "4",
+          "true",
+          "10",
+          "step 4: total 10"
+        ],
+        [
+          "5",
+          "false",
+          "10",
+          "loop ends"
+        ]
+      ]
+    },
+    "note": "A loop needs a way out. Point to the statement that changes the condition each pass."
+  },
+  "predict": {
+    "question": "In the worked example, what happens if the line `step++;` is removed?",
+    "options": [
+      {
+        "id": "endless",
+        "label": "The loop never ends because `step` stays 1."
+      },
+      {
+        "id": "once",
+        "label": "The loop runs once and then stops."
+      },
+      {
+        "id": "five",
+        "label": "The loop runs exactly five times."
+      }
+    ]
+  },
+  "apply": {
+    "prompt": "Complete the starter program. It reads a starting number and should print a countdown down to 1, one number per line, then print `Go!` on its own line. For input `3` the output is `3`, `2`, `1`, `Go!`; for input `0` the output is just `Go!`.",
+    "starterCode": "#include <stdio.h>\n\nint main(void) {\n    int count;\n    if (scanf(\"%d\", &count) != 1) {\n        return 0;\n    }\n    // Print count, count - 1, ... down to 1, then \"Go!\".\n    return 0;\n}",
+    "runInput": "3\n",
+    "hints": [
+      "What should be true about `count` when each number is printed? What should happen to `count` after printing it?",
+      "Use a `while` loop that keeps running while `count` is greater than zero. Inside it, print the number and subtract one.",
+      "After the loop ends, print `Go!` once. The loop itself should print each number on its own line with `%d\\n`."
+    ]
+  },
+  "explain": {
+    "question": "Why is `printf(\"Go!\\n\");` placed after the `while` loop instead of inside it?",
+    "options": [
+      {
+        "id": "after",
+        "label": "It should print once after the countdown finishes, not on every pass."
+      },
+      {
+        "id": "cannot",
+        "label": "`printf` is not allowed inside a `while` loop."
+      },
+      {
+        "id": "first",
+        "label": "Placing it inside would print `Go!` before the numbers."
+      }
+    ]
+  },
+  "review": {
+    "source": {
+      "slug": "making-decisions-with-if-and-else",
+      "title": "Making Decisions with if and else"
+    },
+    "question": "For `int score = 7;`, which condition is true when `score` is at least 5?",
+    "options": [
+      {
+        "id": "ge",
+        "label": "`score >= 5`"
+      },
+      {
+        "id": "assign",
+        "label": "`score = 5`"
+      },
+      {
+        "id": "lt",
+        "label": "`score < 5`"
+      }
+    ]
+  }
+}

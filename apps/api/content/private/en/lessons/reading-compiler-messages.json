@@ -1,0 +1,42 @@
+{
+  "slug": "reading-compiler-messages",
+  "answers": {
+    "predict": {
+      "correct": "semicolon",
+      "feedback": {
+        "semicolon": "Correct. Every statement in C ends with a semicolon. Without it the compiler keeps reading into the next line.",
+        "comma": "Not quite. The comma is part of the `printf` call. The missing piece is the semicolon at the end of the statement.",
+        "header": "Not quite. `stdio.h` declares `printf`. Removing it would add another error."
+      }
+    },
+    "explain": {
+      "correct": "spelling",
+      "feedback": {
+        "spelling": "Correct. The compiler has never seen the name `prntf`, so check the spelling against the library function `printf`.",
+        "semicolon": "Not quite. A missing semicolon gives a message about `;`. The message here names `prntf` as unknown.",
+        "return": "Not quite. `return 0;` is valid inside `main`. Removing it does not fix the unknown function name."
+      }
+    },
+    "review": {
+      "correct": "stdio",
+      "feedback": {
+        "stdio": "Correct. `#include <stdio.h>` brings in the declarations for `printf`.",
+        "main": "Not quite. `int main(void)` is the starting function, but it needs the header above it.",
+        "return": "Not quite. `return 0;` belongs at the end of `main`, not at the top."
+      }
+    }
+  },
+  "tests": [
+    {
+      "input": "",
+      "expectedOutput": "Errors point to a line.\nFix one at a time.\n",
+      "hidden": false
+    },
+    {
+      "input": "ignored\n",
+      "expectedOutput": "Errors point to a line.\nFix one at a time.\n",
+      "hidden": true
+    }
+  ],
+  "referenceSolution": "#include <stdio.h>\n\nint main(void) {\n    printf(\"Errors point to a line.\\n\");\n    printf(\"Fix one at a time.\\n\");\n    return 0;\n}"
+}

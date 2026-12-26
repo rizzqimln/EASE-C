@@ -1,0 +1,52 @@
+{
+  "slug": "writing-your-own-functions",
+  "answers": {
+    "predict": {
+      "correct": "two",
+      "feedback": {
+        "two": "Correct. 12 / 5 is integer division, so the remainder is dropped and the result is 2.",
+        "decimal": "Not quite. Both the parameter and the return type are `int`, so the division keeps only the whole-number part.",
+        "twelve": "Not quite. The function returns `minutes / 5`, not the original argument."
+      }
+    },
+    "explain": {
+      "correct": "integer",
+      "feedback": {
+        "integer": "Correct. Integer division keeps the quotient and discards the remainder.",
+        "round": "Not quite. `%d` prints an integer, and the value it receives is already 2.",
+        "small": "Not quite. Functions can return 0 or negative values too; the type is what makes the result whole."
+      }
+    },
+    "review": {
+      "correct": "multiple",
+      "feedback": {
+        "multiple": "Correct. The remainder after dividing by 3 is 0, so 3 divides `n` evenly.",
+        "equal": "Not quite. The condition is also true for 6, 9, and other multiples of 3.",
+        "quotient": "Not quite. `%` gives the remainder, not the quotient."
+      }
+    }
+  },
+  "tests": [
+    {
+      "input": "4\n",
+      "expectedOutput": "Square: 16\n",
+      "hidden": false
+    },
+    {
+      "input": "0\n",
+      "expectedOutput": "Square: 0\n",
+      "hidden": false
+    },
+    {
+      "input": "7\n",
+      "expectedOutput": "Square: 49\n",
+      "hidden": true
+    },
+    {
+      "input": "-3\n",
+      "expectedOutput": "Square: 9\n",
+      "hidden": true
+    }
+  ],
+  "referenceSolution": "#include <stdio.h>\n\nint square(int n) {\n    return n * n;\n}\n\nint main(void) {\n    int n;\n    if (scanf(\"%d\", &n) != 1) {\n        return 0;\n    }\n    printf(\"Square: %d\\n\", square(n));\n    return 0;\n}"
+}

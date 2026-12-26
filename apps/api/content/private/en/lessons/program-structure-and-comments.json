@@ -1,0 +1,42 @@
+{
+  "slug": "program-structure-and-comments",
+  "answers": {
+    "predict": {
+      "correct": "comment",
+      "feedback": {
+        "comment": "Correct. Comments are notes for people. The compiler skips them and runs the statements.",
+        "include": "Not quite. That line brings in the declarations for `printf`, so the compiler needs it.",
+        "output": "Not quite. Those statements print the banner, so they are the part that runs."
+      }
+    },
+    "explain": {
+      "correct": "ignored",
+      "feedback": {
+        "ignored": "Correct. A comment is skipped by the compiler, so it does not change the order of the statements.",
+        "deletes": "Not quite. A `//` comment ends at the end of its line. The next line is normal code.",
+        "prints": "Not quite. Comments never reach the running program, so they cannot be printed."
+      }
+    },
+    "review": {
+      "correct": "semicolon",
+      "feedback": {
+        "semicolon": "Correct. A missing semicolon is the most common cause of this message. Check the named line and the line before it.",
+        "delete": "Not quite. Deleting a line can remove real work. The message is asking for a missing piece, not telling you to erase the statement.",
+        "header": "Not quite. The header declares `printf`. Removing it would add a different error."
+      }
+    }
+  },
+  "tests": [
+    {
+      "input": "",
+      "expectedOutput": "Plan the step.\nWrite the code.\nCheck the output.\n",
+      "hidden": false
+    },
+    {
+      "input": "ignored input\n",
+      "expectedOutput": "Plan the step.\nWrite the code.\nCheck the output.\n",
+      "hidden": true
+    }
+  ],
+  "referenceSolution": "/* Prints a three-line study checklist. */\n#include <stdio.h>\n\nint main(void) {\n    printf(\"Plan the step.\\n\");\n    printf(\"Write the code.\\n\");\n    printf(\"Check the output.\\n\");\n    return 0;\n}"
+}

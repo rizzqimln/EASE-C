@@ -1,0 +1,52 @@
+{
+  "slug": "addresses-and-the-address-operator",
+  "answers": {
+    "predict": {
+      "correct": "address",
+      "feedback": {
+        "address": "Correct. A pointer stores an address. `&steps` is the address of the `steps` box, so `where` points to that box.",
+        "twelve": "Not quite. The number 12 lives inside `steps`. `where` holds where that box is in memory.",
+        "copy": "Not quite. `where` points at `steps`, so changing `*where` changes `steps`."
+      }
+    },
+    "explain": {
+      "correct": "repoint",
+      "feedback": {
+        "repoint": "Correct. Assigning to `where` changes which address the pointer holds. Assigning to `*where` changes the value at the address it already holds.",
+        "change": "Not quite. That is what `*where = 25;` does. Without `*`, you are assigning to the pointer itself.",
+        "compile": "Not quite. A non-const pointer can be reassigned. Doing so makes it point somewhere else, which is a bug here because 25 is not a valid address to use."
+      }
+    },
+    "review": {
+      "correct": "null",
+      "feedback": {
+        "null": "Correct. Functions that work with strings look for this marker to know where the text ends.",
+        "space": "Not quite. Spaces are ordinary characters that can appear inside a string.",
+        "newline": "Not quite. Text can contain new lines, but the end marker is the null character."
+      }
+    }
+  },
+  "tests": [
+    {
+      "input": "10\n",
+      "expectedOutput": "Original: 10\nUpdated: 15\n",
+      "hidden": false
+    },
+    {
+      "input": "0\n",
+      "expectedOutput": "Original: 0\nUpdated: 5\n",
+      "hidden": false
+    },
+    {
+      "input": "-5\n",
+      "expectedOutput": "Original: -5\nUpdated: 0\n",
+      "hidden": true
+    },
+    {
+      "input": "100\n",
+      "expectedOutput": "Original: 100\nUpdated: 105\n",
+      "hidden": true
+    }
+  ],
+  "referenceSolution": "#include <stdio.h>\n\nint main(void) {\n    int score;\n    if (scanf(\"%d\", &score) != 1) {\n        return 0;\n    }\n    int *spot = &score;\n    printf(\"Original: %d\\n\", score);\n    *spot += 5;\n    printf(\"Updated: %d\\n\", score);\n    return 0;\n}"
+}

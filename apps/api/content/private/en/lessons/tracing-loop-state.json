@@ -1,0 +1,52 @@
+{
+  "slug": "tracing-loop-state",
+  "answers": {
+    "predict": {
+      "correct": "correct",
+      "feedback": {
+        "correct": "Correct. The even numbers 2, 4, and 6 are added: 2 + 4 + 6 = 12, and three values are counted.",
+        "all": "Not quite. That would happen if every number were added. The `if` only lets even numbers through.",
+        "two": "Not quite. 2, 4, and 6 are all even, so three numbers are kept."
+      }
+    },
+    "explain": {
+      "correct": "skip",
+      "feedback": {
+        "skip": "Correct. The `printf` still runs, but the statements inside the `if` do not.",
+        "reset": "Not quite. `total` is declared before the loop and keeps its value between passes.",
+        "even": "Not quite. 3 divided by 2 has remainder 1, so 3 is odd."
+      }
+    },
+    "review": {
+      "correct": "four",
+      "feedback": {
+        "four": "Correct. Both 1 and 4 satisfy `i <= 4`, and the loop stops at 5.",
+        "three": "Not quite. That is what `i < 4` would do. This condition uses `<=`.",
+        "five": "Not quite. When `i` is 5, `5 <= 4` is false, so there is no pass for 5."
+      }
+    }
+  },
+  "tests": [
+    {
+      "input": "4\n",
+      "expectedOutput": "i=1 sum=0 count=0\ni=2 sum=0 count=0\ni=3 sum=3 count=1\ni=4 sum=3 count=1\nSum: 3 Count: 1\n",
+      "hidden": false
+    },
+    {
+      "input": "1\n",
+      "expectedOutput": "i=1 sum=0 count=0\nSum: 0 Count: 0\n",
+      "hidden": false
+    },
+    {
+      "input": "6\n",
+      "expectedOutput": "i=1 sum=0 count=0\ni=2 sum=0 count=0\ni=3 sum=3 count=1\ni=4 sum=3 count=1\ni=5 sum=3 count=1\ni=6 sum=9 count=2\nSum: 9 Count: 2\n",
+      "hidden": true
+    },
+    {
+      "input": "0\n",
+      "expectedOutput": "Sum: 0 Count: 0\n",
+      "hidden": true
+    }
+  ],
+  "referenceSolution": "#include <stdio.h>\n\nint main(void) {\n    int n;\n    if (scanf(\"%d\", &n) != 1) {\n        return 0;\n    }\n    int sum = 0;\n    int count = 0;\n    for (int i = 1; i <= n; i++) {\n        if (i % 3 == 0) {\n            sum += i;\n            count++;\n        }\n        printf(\"i=%d sum=%d count=%d\\n\", i, sum, count);\n    }\n    printf(\"Sum: %d Count: %d\\n\", sum, count);\n    return 0;\n}"
+}

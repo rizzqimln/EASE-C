@@ -1,0 +1,508 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lesson 1: Your First C Program — EASE-C</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'paper': '#F4F8FB',
+        'surface': '#FCFDFE',
+        'surface-variant': '#E8F1F7',
+        'grid-line': '#D6E6F0',
+        'border': '#D5E3EC',
+        'ink': '#1B2A35',
+        'muted': '#4C6170',
+        'primary': '#2A6D8C',
+        'primary-hover': '#205873',
+        'on-primary': '#FFFFFF',
+        'secondary': '#4E6A7A',
+        'tertiary': '#D47A5B',
+        'accent-text': '#A24C35',
+        'success': '#2D7359',
+        'error': '#A8433B',
+        'primary-tint': '#DDECF4',
+        'error-tint': '#F8E9E4',
+      },
+      borderRadius: {
+        'xs': '4px',
+        'sm': '6px',
+        'md': '10px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '64px',
+        '4xl': '96px',
+        'gutter': '24px',
+        'margin': '32px',
+        'container': '1120px',
+        'prose': '680px',
+      },
+      fontFamily: {
+        'headline': ['"Fraunces"', 'sans-serif'],
+        'body': ['"Atkinson Hyperlegible"', 'sans-serif'],
+        'label': ['"Atkinson Hyperlegible"', 'sans-serif'],
+        'code': ['"IBM Plex Mono"', 'monospace'],
+        'note': ['"Fraunces"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-display': ['48px', { lineHeight: '1.05', letterSpacing: '-0.02em', fontWeight: '600' }],
+        'headline-lg': ['40px', { lineHeight: '1.1', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'headline-md': ['30px', { lineHeight: '1.15', fontWeight: '600' }],
+        'headline-sm': ['22px', { lineHeight: '1.25', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '1.65', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '1.6', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '1.5', fontWeight: '400' }],
+        'label-md': ['15px', { lineHeight: '1.2', fontWeight: '700' }],
+        'label-sm': ['13px', { lineHeight: '1.2', fontWeight: '700' }],
+        'code-md': ['14px', { lineHeight: '1.55', fontWeight: '400' }],
+        'code-sm': ['12px', { lineHeight: '1.5', fontWeight: '400' }],
+        'note': ['17px', { lineHeight: '1.45', fontWeight: '500' }],
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;1,500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .graph-paper {
+      background-color: #F4F8FB;
+      background-image:
+        linear-gradient(to right, #D6E6F0 1px, transparent 1px),
+        linear-gradient(to bottom, #D6E6F0 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+  </style>
+</head>
+<body class="graph-paper text-ink font-body min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Top Bar -->
+  <header class="bg-surface border-b border-border z-30">
+    <div class="max-w-container mx-auto px-md md:px-margin min-h-[64px] py-sm flex items-center justify-between gap-sm">
+      <div class="flex items-center gap-sm md:gap-md">
+        <a href="#home" class="font-headline text-headline-sm text-ink rounded-sm px-xs py-xs shrink-0 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-primary focus-visible:outline-offset-2">
+          <span data-design-text-token="headline-sm">EASE-C</span>
+        </a>
+        <button id="outline-toggle-btn" type="button" aria-expanded="false" aria-controls="outline-drawer" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-xs sm:gap-sm bg-surface text-primary border border-border font-label text-label-sm rounded-md min-h-[44px] px-sm sm:px-md py-sm hover:bg-surface-variant focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-primary focus-visible:outline-offset-2 transition-colors duration-150 shrink-0">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">menu_book</span>
+          <span data-design-text-token="label-sm">Course outline</span>
+        </button>
+      </div>
+
+      <div class="flex items-center gap-sm shrink-0">
+        <a href="#login" class="hidden sm:inline-flex items-center justify-center font-label text-label-md text-secondary hover:text-ink min-h-[44px] px-sm rounded-md focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-primary focus-visible:outline-offset-2">
+          <span data-design-text-token="label-md">Log in</span>
+        </a>
+        <a href="#create-account" class="inline-flex items-center justify-center bg-surface text-primary border border-border font-label text-label-sm rounded-md min-h-[44px] px-sm sm:px-md py-sm hover:bg-surface-variant focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-primary focus-visible:outline-offset-2 transition-colors duration-150">
+          <span data-design-text-token="label-sm">Create account</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Collapsible Course Outline Drawer -->
+    <div id="outline-drawer" hidden class="bg-surface border-t border-border px-md md:px-margin py-md">
+      <div class="max-w-container mx-auto flex items-center justify-between gap-md mb-sm">
+        <h2 data-design-text-token="label-md" class="font-label text-label-md text-ink">15-Lesson Course Outline</h2>
+        <button id="outline-close-btn" type="button" aria-label="Close course outline" class="inline-flex items-center justify-center bg-surface text-ink border border-border rounded-md min-h-[44px] min-w-[44px] hover:bg-surface-variant focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-primary focus-visible:outline-offset-2">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <ol class="max-w-container mx-auto grid grid-cols-1 sm:grid-cols-3 gap-sm font-body text-body-sm">
+        <li class="bg-primary-tint border border-primary rounded-sm px-sm py-xs font-label text-ink">1. Your First C Program (Current)</li>
+        <li class="px-sm py-xs text-muted">2. Variables and Integer Types</li>
+        <li class="px-sm py-xs text-muted">3. Simple Arithmetic and Remainder</li>
+        <li class="px-sm py-xs text-muted">4. Reading Input with scanf</li>
+        <li class="px-sm py-xs text-muted">5. Making Decisions with if and else</li>
+        <li class="px-sm py-xs text-muted">6. Repeating Work with while Loops</li>
+      </ol>
+    </div>
+
+    <!-- Lesson Header & Step Rail -->
+    <div class="bg-surface border-t border-border">
+      <div class="max-w-container mx-auto px-md md:px-margin py-md flex flex-col lg:flex-row lg:items-center justify-between gap-md">
+        <div>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-muted block">Lesson 1 of 15</span>
+          <h1 data-design-text-token="headline-md" class="font-headline text-headline-sm md:text-headline-md text-ink">
+            Your First C Program
+          </h1>
+        </div>
+
+        <!-- Step Rail: Predict, Apply, Explain, Review -->
+        <nav aria-label="Lesson steps" class="flex flex-wrap items-center gap-sm sm:gap-md">
+          <button type="button" data-step-btn="predict" class="step-btn inline-flex items-center gap-sm min-h-[44px] px-sm py-xs rounded-md hover:bg-surface-variant focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-primary focus-visible:outline-offset-2">
+            <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-primary-tint text-success border border-border shrink-0">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">check</span>
+            </span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-ink">Predict</span>
+          </button>
+
+          <span class="hidden sm:inline-block w-4 h-[1px] bg-border" aria-hidden="true"></span>
+
+          <button type="button" data-step-btn="apply" aria-current="step" class="step-btn inline-flex items-center gap-sm min-h-[44px] px-sm py-xs rounded-md hover:bg-surface-variant focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-primary focus-visible:outline-offset-2">
+            <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-primary font-label text-label-sm text-on-primary shrink-0">2</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-ink border-b-2 border-tertiary pb-xs">Apply</span>
+          </button>
+
+          <span class="hidden sm:inline-block w-4 h-[1px] bg-border" aria-hidden="true"></span>
+
+          <button type="button" data-step-btn="explain" class="step-btn inline-flex items-center gap-sm min-h-[44px] px-sm py-xs rounded-md hover:bg-surface-variant focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-primary focus-visible:outline-offset-2">
+            <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-surface-variant border border-border font-label text-label-sm text-muted shrink-0">3</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-muted">Explain</span>
+          </button>
+
+          <span class="hidden sm:inline-block w-4 h-[1px] bg-border" aria-hidden="true"></span>
+
+          <button type="button" data-step-btn="review" class="step-btn inline-flex items-center gap-sm min-h-[44px] px-sm py-xs rounded-md hover:bg-surface-variant focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-primary focus-visible:outline-offset-2">
+            <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-surface-variant border border-border font-label text-label-sm text-muted shrink-0">4</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-muted">Review <span class="font-body text-body-sm text-muted">(Warm-up)</span></span>
+          </button>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Lesson Workspace over Faint Sky Grid -->
+  <main class="flex-1 max-w-container w-full mx-auto px-md md:px-margin py-lg md:py-xl">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-lg items-start">
+
+      <!-- Left Column: Reading & Step Prompt (Solid Surface Panel) -->
+      <section class="lg:col-span-5 flex flex-col gap-md">
+
+        <!-- Step 1: Predict Panel -->
+        <article id="panel-predict" hidden class="bg-surface border border-border rounded-lg p-lg">
+          <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-ink mb-sm">Step 1: Predict</h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-ink max-w-prose mb-md">
+            Before editing any code, read line 4 in the editor. What exact text will appear when this program runs?
+          </p>
+          <div class="flex flex-col gap-sm" role="radiogroup" aria-label="Prediction choices">
+            <label class="flex items-center gap-sm bg-primary-tint border-2 border-primary rounded-md p-md min-h-[44px] cursor-pointer">
+              <input type="radio" name="predict-choice" value="hello-c" checked class="text-primary focus:ring-primary">
+              <span class="font-code text-code-md text-ink">Hello, C!</span>
+            </label>
+            <label class="flex items-center gap-sm bg-surface border border-border rounded-md p-md min-h-[44px] cursor-pointer hover:bg-surface-variant">
+              <input type="radio" name="predict-choice" value="printf" class="text-primary focus:ring-primary">
+              <span class="font-code text-code-md text-ink">printf(&#34;Hello, C!\n&#34;);</span>
+            </label>
+          </div>
+          <div class="mt-md bg-primary-tint text-success border border-border rounded-md p-md">
+            <p data-design-text-token="label-md" class="font-label text-label-md text-success">Prediction checked</p>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-ink mt-xs">Correct. Only the text inside the quotation marks is printed.</p>
+          </div>
+        </article>
+
+        <!-- Step 2: Apply Panel (Active by default) -->
+        <article id="panel-apply" class="bg-surface border border-border rounded-lg p-lg flex flex-col gap-md">
+          <div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary block mb-xs">Step 2 of 4 — Practice</span>
+            <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-ink mb-sm">Update the greeting</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-ink max-w-prose text-pretty">
+              Change the <code class="font-code text-code-sm bg-surface-variant px-xs py-xs rounded-sm">printf</code> line in <code class="font-code text-code-sm bg-surface-variant px-xs py-xs rounded-sm">main.c</code> so the program prints:
+            </p>
+            <div class="bg-surface-variant border border-border rounded-md px-md py-sm mt-sm font-code text-code-md text-ink">
+              Hello, EASE-C!
+            </div>
+          </div>
+
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-muted max-w-prose">
+            Keep the <code class="font-code text-code-sm bg-surface-variant px-xs py-xs rounded-sm">\n</code> at the end of the string and leave the semicolon in place.
+          </p>
+
+          <!-- Hints (Margin-Note Motif with Apricot Accent) -->
+          <div class="border-t border-border pt-md flex flex-col gap-sm">
+            <p data-design-text-token="note" class="font-note italic text-note text-accent-text border-b border-tertiary pb-xs inline-block self-start">
+              Hint 1: Look at line 4 inside main(). Replace only the word C with EASE-C.
+            </p>
+            <p id="hint-2" hidden data-design-text-token="note" class="font-note italic text-note text-accent-text border-b border-tertiary pb-xs inline-block self-start">
+              Hint 2: Check capitalization and the hyphen. The exact string is &#34;Hello, EASE-C!\n&#34;.
+            </p>
+            <button id="hint-btn" type="button" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="self-start inline-flex items-center justify-center bg-surface text-primary border border-border font-label text-label-md rounded-md min-h-[44px] px-md py-sm hover:bg-surface-variant focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-primary focus-visible:outline-offset-2 transition-colors duration-150">
+              <span data-design-text-token="label-md">Show next hint</span>
+            </button>
+          </div>
+        </article>
+
+        <!-- Step 3: Explain Panel -->
+        <article id="panel-explain" hidden class="bg-surface border border-border rounded-lg p-lg flex flex-col gap-md">
+          <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-ink">Step 3: Explain</h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-ink max-w-prose">
+            Why does <code class="font-code text-code-sm bg-surface-variant px-xs py-xs rounded-sm">main()</code> end with <code class="font-code text-code-sm bg-surface-variant px-xs py-xs rounded-sm">return 0;</code>?
+          </p>
+          <div class="flex flex-col gap-sm" role="radiogroup" aria-label="Explanation choices">
+            <label class="flex items-start gap-sm bg-surface border border-border rounded-md p-md min-h-[44px] cursor-pointer hover:bg-surface-variant">
+              <input type="radio" name="explain-choice" value="zero" class="mt-1 text-primary focus:ring-primary">
+              <span class="font-body text-body-sm text-ink">It tells the operating system the program finished without errors.</span>
+            </label>
+            <label class="flex items-start gap-sm bg-surface border border-border rounded-md p-md min-h-[44px] cursor-pointer hover:bg-surface-variant">
+              <input type="radio" name="explain-choice" value="print" class="mt-1 text-primary focus:ring-primary">
+              <span class="font-body text-body-sm text-ink">It prints the number 0 at the bottom of the output.</span>
+            </label>
+          </div>
+        </article>
+
+        <!-- Step 4: Review Panel (Warm-up, does not block completion) -->
+        <article id="panel-review" hidden class="bg-surface border border-border rounded-lg p-lg flex flex-col gap-md">
+          <div class="flex items-center justify-between gap-sm">
+            <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-ink">Step 4: Review</h2>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-muted">Optional warm-up</span>
+          </div>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-ink max-w-prose">
+            Which header file gives your program access to <code class="font-code text-code-sm bg-surface-variant px-xs py-xs rounded-sm">printf</code>? This warm-up helps recall and does not block lesson completion.
+          </p>
+          <input type="text" aria-label="Header file name" placeholder="e.g. stdio.h" class="bg-surface text-ink border border-border rounded-sm p-3 min-h-[44px] font-code text-code-md focus:border-primary focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-primary focus-visible:outline-offset-2">
+        </article>
+
+      </section>
+
+      <!-- Right Column: Sticky Practice Workbench (Solid Surface Panel) -->
+      <section aria-label="Practice workbench" class="lg:col-span-7 lg:sticky lg:top-lg bg-surface border border-border rounded-lg p-lg shadow-[0_8px_24px_rgba(27,42,53,0.08)] flex flex-col gap-md">
+
+        <!-- Workbench Header -->
+        <div class="flex flex-wrap items-center justify-between gap-sm border-b border-border pb-sm">
+          <div>
+            <label for="code-editor" data-design-text-token="label-md" class="font-label text-label-md text-ink">main.c</label>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-muted">Keyboard: Tab to move controls, Enter to edit</p>
+          </div>
+          <div class="flex items-center gap-sm">
+            <button id="sim-error-btn" type="button" class="inline-flex items-center justify-center bg-surface text-secondary border border-border font-label text-label-sm rounded-md min-h-[44px] px-3 py-2 hover:bg-surface-variant focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-primary focus-visible:outline-offset-2 transition-colors duration-150">
+              <span data-design-text-token="label-sm">Preview compiler error</span>
+            </button>
+            <button id="reset-btn" type="button" class="inline-flex items-center justify-center bg-surface text-secondary border border-border font-label text-label-sm rounded-md min-h-[44px] px-3 py-2 hover:bg-surface-variant focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-primary focus-visible:outline-offset-2 transition-colors duration-150">
+              <span data-design-text-token="label-sm">Reset code</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Paper-Style Code Editor (with visible keyboard focus ring on focus) -->
+        <div class="flex bg-surface border border-border rounded-md overflow-hidden focus-within:outline focus-within:outline-[3px] focus-within:outline-primary focus-within:outline-offset-2">
+          <div aria-hidden="true" class="bg-surface-variant border-r border-border px-sm py-md font-code text-code-md text-muted select-none text-right">
+            1<br>2<br>3<br>4<br>5<br>6
+          </div>
+          <textarea id="code-editor" rows="6" spellcheck="false" aria-label="C code editor for main.c" class="w-full bg-surface text-ink font-code text-code-md p-md border-0 focus:ring-0 resize-none">#include &lt;stdio.h&gt;
+
+int main(void) {
+    printf(&#34;Hello, C!\n&#34;);
+    return 0;
+}</textarea>
+        </div>
+
+        <!-- Action Buttons: Run code & Check code -->
+        <div class="flex flex-wrap items-center gap-sm">
+          <button id="run-btn" type="button" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center bg-surface text-primary border border-border font-label text-label-md rounded-md min-h-[44px] px-md py-3 hover:bg-surface-variant active:translate-y-[1px] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-primary focus-visible:outline-offset-2 transition-colors duration-150">
+            <span data-design-text-token="label-md">Run code</span>
+          </button>
+          <button id="check-btn" type="button" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center bg-primary text-on-primary font-label text-label-md rounded-md min-h-[44px] px-md py-3 hover:bg-primary-hover active:translate-y-[1px] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-primary focus-visible:outline-offset-2 transition-colors duration-150">
+            <span data-design-text-token="label-md">Check code</span>
+          </button>
+        </div>
+
+        <!-- Program Output Panel -->
+        <div class="bg-surface-variant border border-border rounded-md p-md">
+          <p data-design-text-token="label-sm" class="font-label text-label-sm text-muted mb-xs">Output</p>
+          <pre id="program-output" class="font-code text-code-md text-ink whitespace-pre-wrap">Hello, C!</pre>
+        </div>
+
+        <!-- Sample Wrong-Output Feedback Panel (Visible by default) -->
+        <div id="feedback-wrong" role="alert" data-component-id="alert-error" data-component-type="alert" data-component-variant="error" class="bg-error-tint text-error border border-error rounded-md p-md flex flex-col gap-sm">
+          <div class="flex items-center gap-sm">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">error</span>
+            <p data-design-text-token="label-md" class="font-label text-label-md text-error">Output did not match yet</p>
+          </div>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-ink">
+            Your program compiled and ran, but the greeting does not match. Your code is still in the editor above.
+          </p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-sm mt-xs">
+            <div class="bg-surface border border-border rounded-sm p-sm">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-muted block mb-xs">Expected output</span>
+              <code class="font-code text-code-sm text-ink">Hello, EASE-C!</code>
+            </div>
+            <div class="bg-surface border border-error rounded-sm p-sm">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-error block mb-xs">Actual output</span>
+              <code id="actual-output-diff" class="font-code text-code-sm text-ink">Hello, C!</code>
+            </div>
+          </div>
+        </div>
+
+        <!-- Compiler Error State Panel (Accessible via Preview compiler error or invalid syntax) -->
+        <div id="feedback-compiler-error" role="alert" hidden data-component-id="alert-error" data-component-type="alert" data-component-variant="error" class="bg-error-tint text-error border border-error rounded-md p-md flex flex-col gap-sm">
+          <div class="flex items-center gap-sm">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">warning</span>
+            <p data-design-text-token="label-md" class="font-label text-label-md text-error">Compiler error on line 4</p>
+          </div>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-ink">
+            A semicolon is missing at the end of the <code class="font-code text-code-sm">printf</code> statement. Add <code class="font-code text-code-sm">;</code> and run again.
+          </p>
+          <pre class="bg-surface border border-error rounded-sm p-sm font-code text-code-sm text-ink overflow-x-auto">main.c:4:28: error: expected &#39;;&#39; before &#39;return&#39;</pre>
+        </div>
+
+        <!-- Success Feedback Panel -->
+        <div id="feedback-success" role="status" hidden data-component-id="alert-success" data-component-type="alert" data-component-variant="success" class="bg-primary-tint text-success border border-border rounded-md p-md flex items-start gap-sm">
+          <span class="material-symbols-outlined text-[20px] shrink-0 mt-xs" aria-hidden="true">check_circle</span>
+          <div>
+            <p data-design-text-token="label-md" class="font-label text-label-md text-success">Output matches</p>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-ink mt-xs">
+              Your program printed Hello, EASE-C! Move on to Step 3: Explain when you are ready.
+            </p>
+          </div>
+        </div>
+
+      </section>
+
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      var outlineBtn = document.getElementById('outline-toggle-btn');
+      var outlineClose = document.getElementById('outline-close-btn');
+      var outlineDrawer = document.getElementById('outline-drawer');
+
+      function toggleOutline(open) {
+        outlineDrawer.hidden = !open;
+        outlineBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      }
+
+      if (outlineBtn && outlineDrawer) {
+        outlineBtn.addEventListener('click', function () {
+          toggleOutline(outlineDrawer.hidden);
+        });
+      }
+      if (outlineClose) {
+        outlineClose.addEventListener('click', function () {
+          toggleOutline(false);
+          outlineBtn.focus();
+        });
+      }
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && outlineDrawer && !outlineDrawer.hidden) {
+          toggleOutline(false);
+          outlineBtn.focus();
+        }
+      });
+
+      // Step switching
+      var stepBtns = document.querySelectorAll('.step-btn');
+      var panels = {
+        predict: document.getElementById('panel-predict'),
+        apply: document.getElementById('panel-apply'),
+        explain: document.getElementById('panel-explain'),
+        review: document.getElementById('panel-review')
+      };
+
+      stepBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var target = btn.getAttribute('data-step-btn');
+          Object.keys(panels).forEach(function (key) {
+            if (panels[key]) panels[key].hidden = key !== target;
+          });
+          stepBtns.forEach(function (b) {
+            b.removeAttribute('aria-current');
+          });
+          btn.setAttribute('aria-current', 'step');
+        });
+      });
+
+      // Hints
+      var hintBtn = document.getElementById('hint-btn');
+      var hint2 = document.getElementById('hint-2');
+      if (hintBtn && hint2) {
+        hintBtn.addEventListener('click', function () {
+          hint2.hidden = false;
+          hintBtn.disabled = true;
+          hintBtn.classList.add('bg-surface-variant', 'text-muted', 'cursor-not-allowed');
+        });
+      }
+
+      // Editor & Feedback States
+      var editor = document.getElementById('code-editor');
+      var outputEl = document.getElementById('program-output');
+      var actualDiff = document.getElementById('actual-output-diff');
+      var wrongPanel = document.getElementById('feedback-wrong');
+      var errorPanel = document.getElementById('feedback-compiler-error');
+      var successPanel = document.getElementById('feedback-success');
+      var runBtn = document.getElementById('run-btn');
+      var checkBtn = document.getElementById('check-btn');
+      var resetBtn = document.getElementById('reset-btn');
+      var simErrorBtn = document.getElementById('sim-error-btn');
+
+      var defaultCode = '#include <stdio.h>\n\nint main(void) {\n    printf("Hello, C!\\n");\n    return 0;\n}';
+
+      function evaluateCode(isCheck) {
+        var val = editor.value;
+        wrongPanel.hidden = true;
+        errorPanel.hidden = true;
+        successPanel.hidden = true;
+
+        if (val.indexOf('printf(') !== -1 && val.indexOf(');') === -1) {
+          outputEl.textContent = 'Compilation failed.';
+          errorPanel.hidden = false;
+          return;
+        }
+
+        var match = val.match(/printf\("([^"]*)"\)/);
+        var printed = match ? match[1].replace(/\\n/g, '') : '';
+        outputEl.textContent = printed || '(no output)';
+
+        if (isCheck) {
+          if (printed === 'Hello, EASE-C!') {
+            successPanel.hidden = false;
+          } else {
+            actualDiff.textContent = printed || '(no output)';
+            wrongPanel.hidden = false;
+          }
+        }
+      }
+
+      if (runBtn) runBtn.addEventListener('click', function () { evaluateCode(false); });
+      if (checkBtn) checkBtn.addEventListener('click', function () { evaluateCode(true); });
+      if (resetBtn) {
+        resetBtn.addEventListener('click', function () {
+          editor.value = defaultCode;
+          outputEl.textContent = 'Hello, C!';
+          actualDiff.textContent = 'Hello, C!';
+          wrongPanel.hidden = false;
+          errorPanel.hidden = true;
+          successPanel.hidden = true;
+        });
+      }
+      if (simErrorBtn) {
+        simErrorBtn.addEventListener('click', function () {
+          editor.value = '#include <stdio.h>\n\nint main(void) {\n    printf("Hello, EASE-C!\\n")\n    return 0;\n}';
+          outputEl.textContent = 'Compilation failed.';
+          wrongPanel.hidden = true;
+          successPanel.hidden = true;
+          errorPanel.hidden = false;
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

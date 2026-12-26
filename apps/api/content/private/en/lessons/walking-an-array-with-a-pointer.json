@@ -1,0 +1,52 @@
+{
+  "slug": "walking-an-array-with-a-pointer",
+  "answers": {
+    "predict": {
+      "correct": "third",
+      "feedback": {
+        "third": "Correct. `p` starts at the first element. Each `p++` moves it forward by one array element.",
+        "second": "Not quite. After two passes and two `p++` updates, it has moved on to the third element.",
+        "past": "Not quite. That happens only after the third `p++`, once all three elements have been processed."
+      }
+    },
+    "explain": {
+      "correct": "past",
+      "feedback": {
+        "past": "Correct. You may form the end pointer `values + count`, but dereferencing it would read outside the array.",
+        "always": "Not quite. Reading past the last element is invalid even if memory happens to sit there.",
+        "deletes": "Not quite. Changing a pointer does not change any array element."
+      }
+    },
+    "review": {
+      "correct": "intptr",
+      "feedback": {
+        "intptr": "Correct. An `int *` parameter receives the address of an `int`, so `*param` can change the caller's value.",
+        "int": "Not quite. An `int` parameter receives only a copy of the value.",
+        "void": "Not quite. `void` means no value; a `void *` would need a cast before use and is not the direct type for an `int`."
+      }
+    }
+  },
+  "tests": [
+    {
+      "input": "3\n4 7 2\n",
+      "expectedOutput": "Sum: 13\n",
+      "hidden": false
+    },
+    {
+      "input": "1\n9\n",
+      "expectedOutput": "Sum: 9\n",
+      "hidden": false
+    },
+    {
+      "input": "4\n1 2 3 4\n",
+      "expectedOutput": "Sum: 10\n",
+      "hidden": true
+    },
+    {
+      "input": "5\n10 20 30 40 50\n",
+      "expectedOutput": "Sum: 150\n",
+      "hidden": true
+    }
+  ],
+  "referenceSolution": "#include <stdio.h>\n\nint sumWithPointer(int *values, int count) {\n    int total = 0;\n    int *p = values;\n    for (int i = 0; i < count; i++) {\n        total += *p;\n        p++;\n    }\n    return total;\n}\n\nint main(void) {\n    int n;\n    if (scanf(\"%d\", &n) != 1 || n < 1 || n > 5) {\n        return 0;\n    }\n    int values[5];\n    for (int i = 0; i < n; i++) {\n        if (scanf(\"%d\", &values[i]) != 1) {\n            return 0;\n        }\n    }\n    printf(\"Sum: %d\\n\", sumWithPointer(values, n));\n    return 0;\n}"
+}

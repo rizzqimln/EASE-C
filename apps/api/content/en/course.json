@@ -1,0 +1,50 @@
+{
+  "title": "Learn C Step by Step",
+  "modules": [
+    {
+      "slug": "getting-started",
+      "title": "Getting a C program to run",
+      "lessons": [
+        "your-first-c-program",
+        "reading-compiler-messages",
+        "program-structure-and-comments"
+      ]
+    },
+    {
+      "slug": "values-and-choices",
+      "title": "Values and choices",
+      "lessons": [
+        "variables-and-integer-types",
+        "reading-input-with-scanf",
+        "making-decisions-with-if-and-else"
+      ]
+    },
+    {
+      "slug": "repeating-work",
+      "title": "Repeating work",
+      "lessons": [
+        "repeating-work-with-while-loops",
+        "counting-with-for-loops",
+        "tracing-loop-state"
+      ]
+    },
+    {
+      "slug": "functions-arrays-strings",
+      "title": "Functions, arrays, and strings",
+      "lessons": [
+        "writing-your-own-functions",
+        "arrays-and-indexing-from-zero",
+        "strings-as-character-arrays"
+      ]
+    },
+    {
+      "slug": "pointers",
+      "title": "Pointers",
+      "lessons": [
+        "addresses-and-the-address-operator",
+        "passing-pointers-to-functions",
+        "walking-an-array-with-a-pointer"
+      ]
+    }
+  ]
+}

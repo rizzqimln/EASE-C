@@ -1,0 +1,84 @@
+{
+  "slug": "writing-your-own-functions",
+  "title": "Writing Your Own Functions",
+  "summary": "Group steps into a named function, give it parameters, and return one result to the code that called it.",
+  "estimatedMinutes": 9,
+  "idea": {
+    "paragraphs": [
+      "A function is a named block of steps you can call whenever you need it. The definition above `main` names the return type, the function name, and the inputs it accepts. `int minutesToBlocks(int minutes)` takes one whole number and returns a whole number.",
+      "Inside the function, `return` sends a value back to the caller. The caller can store that value, print it, or use it in a larger expression, such as inside another `printf`.",
+      "C passes arguments by value: the function receives a copy of the number you pass. It can work with that copy and return a result without touching the original variable in `main`."
+    ],
+    "workedExample": {
+      "filename": "main.c",
+      "code": "#include <stdio.h>\n\nint minutesToBlocks(int minutes) {\n    return minutes / 5;\n}\n\nint main(void) {\n    printf(\"%d blocks\\n\", minutesToBlocks(35));\n    printf(\"%d blocks\\n\", minutesToBlocks(12));\n    return 0;\n}",
+      "output": "7 blocks\n2 blocks\n"
+    },
+    "note": "A function definition appears before the code that calls it, or the compiler will not know the function's name and types yet."
+  },
+  "predict": {
+    "question": "In the worked example, what does the call `minutesToBlocks(12)` return?",
+    "options": [
+      {
+        "id": "two",
+        "label": "`2`"
+      },
+      {
+        "id": "decimal",
+        "label": "`2.4`"
+      },
+      {
+        "id": "twelve",
+        "label": "`12`"
+      }
+    ]
+  },
+  "apply": {
+    "prompt": "Complete the starter program. Write a function `int square(int n)` above `main` that returns `n` multiplied by itself. Then finish `main` so it reads one integer and prints `Square: ` followed by the result. For input `4`, the output is `Square: 16`. Negative inputs work too: `-3` gives `Square: 9`.",
+    "starterCode": "#include <stdio.h>\n\n// Define square above main.\n\nint main(void) {\n    int n;\n    if (scanf(\"%d\", &n) != 1) {\n        return 0;\n    }\n    // Print \"Square: \" followed by square(n).\n    return 0;\n}",
+    "runInput": "4\n",
+    "hints": [
+      "What should `square` accept, and what type should it send back?",
+      "Define `int square(int n)` above `main`. Its body should return `n` times `n`. Then call it from the final `printf` in `main`.",
+      "In `main`, print the label `Square: `, a `%d`, and a new line, passing the result of `square(n)` as the value."
+    ]
+  },
+  "explain": {
+    "question": "Why does `minutesToBlocks(12)` print `2 blocks` instead of `2.4 blocks`?",
+    "options": [
+      {
+        "id": "integer",
+        "label": "The parameter and return type are `int`, so integer division drops the remainder."
+      },
+      {
+        "id": "round",
+        "label": "`printf` rounds every number down before printing."
+      },
+      {
+        "id": "small",
+        "label": "Functions cannot return a value smaller than 1."
+      }
+    ]
+  },
+  "review": {
+    "source": {
+      "slug": "tracing-loop-state",
+      "title": "Tracing Loop State"
+    },
+    "question": "What does the condition `n % 3 == 0` check?",
+    "options": [
+      {
+        "id": "multiple",
+        "label": "`n` is a multiple of 3."
+      },
+      {
+        "id": "equal",
+        "label": "`n` is equal to 3."
+      },
+      {
+        "id": "quotient",
+        "label": "`n` divided by 3 is 0."
+      }
+    ]
+  }
+}

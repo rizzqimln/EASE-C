@@ -1,0 +1,179 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    background-color: #f4f8fb;
+  }
+
+  body {
+    @apply bg-paper font-body text-body-md text-ink;
+  }
+
+  :where(a, button, input, textarea, select, summary):focus-visible {
+    outline: 3px solid #2a6d8c;
+    outline-offset: 2px;
+  }
+
+  button:not(:disabled),
+  summary,
+  label[for],
+  select:not(:disabled),
+  [role='button']:not([aria-disabled='true']) {
+    cursor: pointer;
+  }
+
+  button:disabled,
+  select:disabled {
+    cursor: not-allowed;
+  }
+
+  [hidden] {
+    display: none !important;
+  }
+
+  code {
+    @apply rounded-xs bg-surface-variant px-1 py-0.5 font-code text-[0.92em] text-ink;
+  }
+
+  pre code {
+    @apply bg-transparent p-0 text-[length:inherit];
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  .graph-paper {
+    background-color: #f4f8fb;
+    background-image:
+      linear-gradient(to right, #d6e6f0 1px, transparent 1px),
+      linear-gradient(to bottom, #d6e6f0 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+
+  .skip-link {
+    @apply sr-only;
+  }
+
+  .skip-link:focus {
+    @apply not-sr-only fixed left-md top-md z-50 rounded-md border border-border bg-surface px-md py-sm font-label text-label-md text-primary;
+  }
+
+  .panel {
+    @apply rounded-lg border border-border bg-surface p-lg;
+  }
+
+  .panel-quiet {
+    @apply rounded-md border border-border bg-surface-variant p-md;
+  }
+
+  .note {
+    @apply block border-b border-tertiary pb-xs font-note text-note font-medium italic text-accent-text;
+  }
+
+  .margin-note .note {
+    @apply border-b-0 pb-0;
+  }
+
+  .link {
+    @apply rounded-sm font-label text-label-md text-primary underline-offset-4 hover:text-primary-hover hover:underline;
+  }
+
+  .btn {
+    @apply inline-flex min-h-[44px] items-center justify-center gap-sm rounded-md px-[18px] py-3 font-label text-label-md transition-colors duration-150 active:translate-y-px disabled:translate-y-0 disabled:cursor-not-allowed disabled:border-border disabled:bg-surface-variant disabled:text-muted;
+  }
+
+  .btn-primary {
+    @apply btn bg-primary text-on-primary hover:bg-primary-hover;
+  }
+
+  .btn-secondary {
+    @apply btn border border-border bg-surface text-primary hover:bg-surface-variant;
+  }
+
+  .btn-quiet {
+    @apply inline-flex min-h-[44px] items-center justify-center rounded-md px-sm py-sm font-label text-label-md text-secondary transition-colors duration-150 hover:bg-surface-variant hover:text-ink;
+  }
+
+  .field-label {
+    @apply mb-xs block font-label text-label-md text-ink;
+  }
+
+  .field {
+    @apply block min-h-[44px] w-full rounded-sm border border-border bg-surface px-3 py-3 font-body text-body-md text-ink placeholder:text-muted focus:border-primary;
+  }
+
+  .field[aria-invalid='true'] {
+    @apply border-error;
+  }
+
+  .field-help {
+    @apply mt-xs font-body text-body-sm text-muted;
+  }
+
+  .field-error {
+    @apply mt-xs font-body text-body-sm text-error;
+  }
+
+  .inline-code-panel {
+    @apply overflow-x-auto rounded-md border border-border bg-surface-variant p-md font-code text-code-md leading-relaxed text-ink;
+  }
+
+  .choice-row {
+    @apply flex min-h-[44px] cursor-pointer items-start gap-sm rounded-md border border-border bg-surface p-md transition-colors duration-150 hover:bg-surface-variant;
+  }
+
+  .choice-row:has(input:checked) {
+    @apply border-2 border-primary bg-primary-tint py-[15px] pl-[15px] pr-[15px];
+  }
+
+  .choice-row input[type='radio'] {
+    @apply mt-1 h-4 w-4 shrink-0 accent-primary;
+  }
+
+  .margin-note {
+    @apply rounded-md border border-border bg-surface p-md;
+  }
+
+  .feedback-success {
+    @apply rounded-md border border-border bg-primary-tint p-md text-success;
+  }
+
+  .feedback-error {
+    @apply rounded-md border border-error bg-error-tint p-md text-error;
+  }
+
+  .step-button {
+    @apply inline-flex min-h-[44px] items-center gap-2 rounded-md px-sm py-xs font-label text-label-md text-muted transition-colors duration-150 hover:bg-surface-variant hover:text-ink;
+  }
+
+  .step-button[aria-current='step'] {
+    @apply text-ink;
+  }
+
+  .step-marker {
+    @apply inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-border bg-surface-variant font-label text-label-sm text-muted;
+  }
+
+  .step-button[aria-current='step'] .step-marker {
+    @apply border-primary bg-primary text-on-primary;
+  }
+
+  .step-button[data-done='true'] .step-marker {
+    @apply border-border bg-primary-tint text-success;
+  }
+
+  .step-active-label {
+    @apply border-b-2 border-tertiary pb-xs;
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "slug": "repeating-work-with-while-loops",
+  "answers": {
+    "predict": {
+      "correct": "endless",
+      "feedback": {
+        "endless": "Correct. The condition `step <= 4` stays true forever, so the same pass repeats without stopping.",
+        "once": "Not quite. Nothing else changes `step`, so the condition never becomes false.",
+        "five": "Not quite. There is no countdown in this loop. Without changing `step`, the condition never turns false."
+      }
+    },
+    "explain": {
+      "correct": "after",
+      "feedback": {
+        "after": "Correct. Statements inside the loop repeat. Statements after it run once when the loop ends.",
+        "cannot": "Not quite. You can call `printf` inside any loop. The placement is about how many times it should run.",
+        "first": "Not quite. A line at the top of the loop body would print first, but at the bottom it would print after each number, once per pass."
+      }
+    },
+    "review": {
+      "correct": "ge",
+      "feedback": {
+        "ge": "Correct. `>=` means greater than or equal to, so 7 qualifies.",
+        "assign": "Not quite. That assigns 5 to score instead of comparing.",
+        "lt": "Not quite. 7 is not less than 5, so that condition is false."
+      }
+    }
+  },
+  "tests": [
+    {
+      "input": "3\n",
+      "expectedOutput": "3\n2\n1\nGo!\n",
+      "hidden": false
+    },
+    {
+      "input": "1\n",
+      "expectedOutput": "1\nGo!\n",
+      "hidden": false
+    },
+    {
+      "input": "5\n",
+      "expectedOutput": "5\n4\n3\n2\n1\nGo!\n",
+      "hidden": true
+    },
+    {
+      "input": "0\n",
+      "expectedOutput": "Go!\n",
+      "hidden": true
+    }
+  ],
+  "referenceSolution": "#include <stdio.h>\n\nint main(void) {\n    int count;\n    if (scanf(\"%d\", &count) != 1) {\n        return 0;\n    }\n    while (count > 0) {\n        printf(\"%d\\n\", count);\n        count--;\n    }\n    printf(\"Go!\\n\");\n    return 0;\n}"
+}

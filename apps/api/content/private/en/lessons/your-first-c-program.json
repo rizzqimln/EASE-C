@@ -1,0 +1,34 @@
+{
+  "slug": "your-first-c-program",
+  "answers": {
+    "predict": {
+      "correct": "hello-c",
+      "feedback": {
+        "hello-c": "Correct. `printf` prints only the characters inside the quotation marks, and `\\n` starts a new line.",
+        "printf-line": "Not quite. That line is the instruction that prints. It is not what appears in the output.",
+        "nothing": "Not quite. `printf` runs before `return 0;`, so the greeting is printed first."
+      }
+    },
+    "explain": {
+      "correct": "finished",
+      "feedback": {
+        "finished": "Correct. A return value of 0 from `main` reports that the program finished normally.",
+        "prints-zero": "Not quite. `return 0;` hands a status code back to the operating system. It does not call `printf`.",
+        "newline": "Not quite. New lines come from `\\n` inside the printed string, not from `return 0;`."
+      }
+    }
+  },
+  "tests": [
+    {
+      "input": "",
+      "expectedOutput": "Hello, EASE-C!\nC is learnable in small steps.\n",
+      "hidden": false
+    },
+    {
+      "input": "extra input is ignored\n",
+      "expectedOutput": "Hello, EASE-C!\nC is learnable in small steps.\n",
+      "hidden": true
+    }
+  ],
+  "referenceSolution": "#include <stdio.h>\n\nint main(void) {\n    printf(\"Hello, EASE-C!\\n\");\n    printf(\"C is learnable in small steps.\\n\");\n    return 0;\n}"
+}

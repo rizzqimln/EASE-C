@@ -1,0 +1,8 @@
+node_modules/
+apps/web/dist/
+.env*
+.vercel/
+coverage/
+playwright-report/
+test-results/
+*.log

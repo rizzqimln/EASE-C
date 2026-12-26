@@ -1,0 +1,52 @@
+{
+  "slug": "strings-as-character-arrays",
+  "answers": {
+    "predict": {
+      "correct": "four",
+      "feedback": {
+        "four": "Correct. A string literal includes an invisible null character at the end, so the array needs four slots.",
+        "three": "Not quite. The three visible letters are followed by a null character that marks the end.",
+        "five": "Not quite. There is no space added. Only the null character follows the letters."
+      }
+    },
+    "explain": {
+      "correct": "null",
+      "feedback": {
+        "null": "Correct. The array is `c`, `a`, `t`, `\\0`. At index 3 the condition becomes false.",
+        "slots": "Not quite. The array has four slots because the string literal includes the end marker.",
+        "letter": "Not quite. `t` is an ordinary character. The null character is `'\\0'` and is not printed."
+      }
+    },
+    "review": {
+      "correct": "zero",
+      "feedback": {
+        "zero": "Correct. Arrays start at index 0, so the first slot is `values[0]`.",
+        "one": "Not quite. Index 1 is the second element.",
+        "minus": "Not quite. Negative indexes are outside the array."
+      }
+    }
+  },
+  "tests": [
+    {
+      "input": "cat\n",
+      "expectedOutput": "t\na\nc\n",
+      "hidden": false
+    },
+    {
+      "input": "C\n",
+      "expectedOutput": "C\n",
+      "hidden": false
+    },
+    {
+      "input": "loop\n",
+      "expectedOutput": "p\no\no\nl\n",
+      "hidden": true
+    },
+    {
+      "input": "ab\n",
+      "expectedOutput": "b\na\n",
+      "hidden": true
+    }
+  ],
+  "referenceSolution": "#include <stdio.h>\n\nint main(void) {\n    char word[32];\n    if (scanf(\"%31s\", word) != 1) {\n        return 0;\n    }\n    int end = 0;\n    while (word[end] != '\\0') {\n        end++;\n    }\n    for (int i = end - 1; i >= 0; i--) {\n        printf(\"%c\\n\", word[i]);\n    }\n    return 0;\n}"
+}

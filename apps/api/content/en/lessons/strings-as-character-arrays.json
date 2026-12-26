@@ -1,0 +1,92 @@
+{
+  "slug": "strings-as-character-arrays",
+  "title": "Strings as Character Arrays",
+  "summary": "See how C stores text as a char array ending in a null character, and walk a string one character at a time.",
+  "estimatedMinutes": 9,
+  "idea": {
+    "paragraphs": [
+      "C has no separate built-in string type. Text is stored in a `char` array with a special null character, `'\\0'`, after the last visible character. The array must have room for that marker too.",
+      "A string literal such as `\"cat\"` is stored as four characters: `c`, `a`, `t`, and `'\\0'`. Functions that print a string keep reading characters until they find `'\\0'`.",
+      "You can walk a string with a loop that stops when `word[i] == '\\0'`. `%c` prints one character, while `%s` prints characters until the null marker. When reading a word with `scanf`, give the field a width such as `%31s` so it cannot write past a 32-character array."
+    ],
+    "workedExample": {
+      "filename": "main.c",
+      "code": "#include <stdio.h>\n\nint main(void) {\n    char word[] = \"cat\";\n    for (int i = 0; word[i] != '\\0'; i++) {\n        printf(\"%d: %c\\n\", i, word[i]);\n    }\n    return 0;\n}",
+      "output": "0: c\n1: a\n2: t\n"
+    },
+    "diagram": {
+      "caption": "A string is a char array ending in a null character",
+      "lines": [
+        "index:   0    1    2    3",
+        "word:   [c]  [a]  [t]  [\\0]",
+        "chars:   c    a    t   stop"
+      ]
+    },
+    "note": "Plan for the extra null character. `\"cat\"` needs four `char` slots, not three."
+  },
+  "predict": {
+    "question": "How many characters are stored in `char word[] = \"cat\";`, including the hidden end marker?",
+    "options": [
+      {
+        "id": "four",
+        "label": "`4` characters: `c`, `a`, `t`, and `'\\0'`."
+      },
+      {
+        "id": "three",
+        "label": "`3` characters: just `c`, `a`, and `t`."
+      },
+      {
+        "id": "five",
+        "label": "`5` characters: the three letters, a space, and an end marker."
+      }
+    ]
+  },
+  "apply": {
+    "prompt": "Complete the starter program so it reads one word (up to 31 characters) and prints its letters backwards, one per line. For input `cat`, print `t`, then `a`, then `c`. Do not print the null character. Use a loop to find the end marker, then walk back through the real characters.",
+    "starterCode": "#include <stdio.h>\n\nint main(void) {\n    char word[32];\n    if (scanf(\"%31s\", word) != 1) {\n        return 0;\n    }\n    // Find the null character, then print the characters before it backwards.\n    return 0;\n}",
+    "runInput": "cat\n",
+    "hints": [
+      "How can a loop find the index where the string ends?",
+      "First find `end`, the index of the null character. The last real letter is at `end - 1`. Walk down from there to 0.",
+      "Print each character with `%c` and a new line. Stop before index 0 becomes negative so the first letter is included."
+    ]
+  },
+  "explain": {
+    "question": "Why does `for (int i = 0; word[i] != '\\0'; i++)` stop after printing the `t` in `\"cat\"`?",
+    "options": [
+      {
+        "id": "null",
+        "label": "The string ends with a null character, and the loop stops when `word[i]` is that marker."
+      },
+      {
+        "id": "slots",
+        "label": "The array has only three slots, so the loop cannot reach index 3."
+      },
+      {
+        "id": "letter",
+        "label": "The letter `t` is the null character."
+      }
+    ]
+  },
+  "review": {
+    "source": {
+      "slug": "arrays-and-indexing-from-zero",
+      "title": "Arrays and Indexing from Zero"
+    },
+    "question": "Which index is the first element of an array in C?",
+    "options": [
+      {
+        "id": "zero",
+        "label": "`0`"
+      },
+      {
+        "id": "one",
+        "label": "`1`"
+      },
+      {
+        "id": "minus",
+        "label": "`-1`"
+      }
+    ]
+  }
+}

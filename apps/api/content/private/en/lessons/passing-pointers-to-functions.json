@@ -1,0 +1,52 @@
+{
+  "slug": "passing-pointers-to-functions",
+  "answers": {
+    "predict": {
+      "correct": "fifteen",
+      "feedback": {
+        "fifteen": "Correct. `points` receives the address of `score`, so `*points += 5` adds 5 to `score` itself.",
+        "ten": "Not quite. That would happen if the function received only a copy of `score`. It receives its address and changes the original box.",
+        "address": "Not quite. `*points += 5` adds to the integer stored at the address, not to the address itself."
+      }
+    },
+    "explain": {
+      "correct": "address",
+      "feedback": {
+        "address": "Correct. Passing `&number` lets the function reach the caller's box through the pointer.",
+        "copy": "Not quite. Without `&`, the function would receive the integer value, which has the wrong type for an `int *` parameter.",
+        "double": "Not quite. `&` takes an address. It does not do arithmetic."
+      }
+    },
+    "review": {
+      "correct": "value",
+      "feedback": {
+        "value": "Correct. `*` follows the pointer back to the box, and that box currently holds 10.",
+        "address": "Not quite. `spot` holds the address. `*spot` is the value at that address.",
+        "name": "Not quite. The pointer's name is `spot`. The `*` operator reads the value it points to."
+      }
+    }
+  },
+  "tests": [
+    {
+      "input": "7\n",
+      "expectedOutput": "Doubled: 14\n",
+      "hidden": false
+    },
+    {
+      "input": "0\n",
+      "expectedOutput": "Doubled: 0\n",
+      "hidden": false
+    },
+    {
+      "input": "-4\n",
+      "expectedOutput": "Doubled: -8\n",
+      "hidden": true
+    },
+    {
+      "input": "12\n",
+      "expectedOutput": "Doubled: 24\n",
+      "hidden": true
+    }
+  ],
+  "referenceSolution": "#include <stdio.h>\n\nvoid scaleByTwo(int *value) {\n    *value = *value * 2;\n}\n\nint main(void) {\n    int number;\n    if (scanf(\"%d\", &number) != 1) {\n        return 0;\n    }\n    scaleByTwo(&number);\n    printf(\"Doubled: %d\\n\", number);\n    return 0;\n}"
+}

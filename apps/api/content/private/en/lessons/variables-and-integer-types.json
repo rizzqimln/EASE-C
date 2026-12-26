@@ -1,0 +1,42 @@
+{
+  "slug": "variables-and-integer-types",
+  "answers": {
+    "predict": {
+      "correct": "thirty",
+      "feedback": {
+        "thirty": "Correct. `warmup` is 12 and `practice` is 18, so `warmup + practice` stores 30 in `total`.",
+        "twelve": "Not quite. That is only `warmup`. `total` was initialized with `warmup + practice`.",
+        "join": "Not quite. `+` adds integers. It does not glue the digits together."
+      }
+    },
+    "explain": {
+      "correct": "type",
+      "feedback": {
+        "type": "Correct. `int` reserves space for a whole number and tells the compiler how to handle it.",
+        "newline": "Not quite. New lines come from `\\n` in the format string, not from the variable type.",
+        "semicolon": "Not quite. Every statement still ends with a semicolon, including a declaration."
+      }
+    },
+    "review": {
+      "correct": "undeclared",
+      "feedback": {
+        "undeclared": "Correct. The compiler has not seen a declaration with that exact spelling at that point in the file.",
+        "semicolon": "Not quite. A missing semicolon usually produces `expected ';'`, not `undeclared`.",
+        "header": "Not quite. `return 0;` ends `main`; it does not declare variables."
+      }
+    }
+  },
+  "tests": [
+    {
+      "input": "",
+      "expectedOutput": "Pages: 24\nDays: 6\nPages per day: 4\n",
+      "hidden": false
+    },
+    {
+      "input": "ignored\n",
+      "expectedOutput": "Pages: 24\nDays: 6\nPages per day: 4\n",
+      "hidden": true
+    }
+  ],
+  "referenceSolution": "#include <stdio.h>\n\nint main(void) {\n    int pages = 24;\n    int days = 6;\n    int perDay = pages / days;\n    printf(\"Pages: %d\\n\", pages);\n    printf(\"Days: %d\\n\", days);\n    printf(\"Pages per day: %d\\n\", perDay);\n    return 0;\n}"
+}

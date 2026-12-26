@@ -1,0 +1,97 @@
+{
+  "slug": "passing-pointers-to-functions",
+  "title": "Passing Pointers to Functions",
+  "summary": "Pass an address to a function so it can change the caller's variable, and use * inside the parameter to reach that value.",
+  "estimatedMinutes": 10,
+  "idea": {
+    "paragraphs": [
+      "C passes every argument by value. When you call `addBonus(score, 5)`, the function gets a copy of the number. Changing that copy does not change `score` in `main`.",
+      "To let a function change the caller's variable, pass the variable's address instead: `addBonus(&score, 5)`. The function declares its parameter as a pointer, such as `int *points`, so it can receive an `int` address.",
+      "Inside the function, `*points` reaches the original box. Writing `*points += bonus;` changes `score` in `main`. The pointer parameter itself is still a copy, but the box it points to is the caller's box.",
+      "This is how a function can report more than one result, or update a value in place. The two symbols matter at the boundary: use `&` at the call to pass the address, and `*` inside the function to work with the value."
+    ],
+    "workedExample": {
+      "filename": "main.c",
+      "code": "#include <stdio.h>\n\nvoid addBonus(int *points, int bonus) {\n    *points += bonus;\n}\n\nint main(void) {\n    int score = 10;\n    addBonus(&score, 5);\n    printf(\"score = %d\\n\", score);\n    return 0;\n}",
+      "output": "score = 15\n"
+    },
+    "diagram": {
+      "caption": "Passing an address lets the function change the caller's box",
+      "lines": [
+        "main:       score  [ 10 ]  <-- addBonus receives &score",
+        "                              |",
+        "addBonus:   points [ &score ] points to score; bonus = 5",
+        "",
+        "Inside addBonus:  *points += bonus;   changes the value in score",
+        "After return:",
+        "main:       score  [ 15 ]"
+      ]
+    },
+    "note": "Pass the address with `&` at the call. Use `*` in the function to change the value that address points to."
+  },
+  "predict": {
+    "question": "Using the worked example, what does the program print when `addBonus(&score, 5)` is called?",
+    "options": [
+      {
+        "id": "fifteen",
+        "label": "`score = 15`"
+      },
+      {
+        "id": "ten",
+        "label": "`score = 10`"
+      },
+      {
+        "id": "address",
+        "label": "`score = &score + 5`"
+      }
+    ]
+  },
+  "apply": {
+    "prompt": "The starter program is supposed to use `scaleByTwo` to double `number` before printing it. It compiles, but for input `7` it prints `Doubled: 7` because the function only changes its own copy. Change the function and the call so the original `number` is doubled. For input `7`, the output must be `Doubled: 14`.",
+    "starterCode": "#include <stdio.h>\n\nvoid scaleByTwo(int value) {\n    value = value * 2;\n}\n\nint main(void) {\n    int number;\n    if (scanf(\"%d\", &number) != 1) {\n        return 0;\n    }\n    scaleByTwo(number);\n    printf(\"Doubled: %d\\n\", number);\n    return 0;\n}",
+    "runInput": "7\n",
+    "hints": [
+      "Does `scaleByTwo` receive the original `number` box or a copy of its value?",
+      "Change the parameter type to a pointer so the function can receive an address, and pass the address of `number` at the call.",
+      "The parameter should be `int *value`. Inside, double `*value` instead of `value`. At the call, pass the address of `number`."
+    ]
+  },
+  "explain": {
+    "question": "Why must `main` call `scaleByTwo(&number)` with `&`?",
+    "options": [
+      {
+        "id": "address",
+        "label": "The function needs the variable's address so it can change the original value."
+      },
+      {
+        "id": "copy",
+        "label": "Without `&`, the function receives a copy of the address."
+      },
+      {
+        "id": "double",
+        "label": "The `&` symbol doubles the number before the call."
+      }
+    ]
+  },
+  "review": {
+    "source": {
+      "slug": "addresses-and-the-address-operator",
+      "title": "Addresses and the Address Operator"
+    },
+    "question": "Given `int score = 10; int *spot = &score;`, what does `*spot` mean?",
+    "options": [
+      {
+        "id": "value",
+        "label": "The value stored at the address `spot` points to, which is 10."
+      },
+      {
+        "id": "address",
+        "label": "The address of `score`."
+      },
+      {
+        "id": "name",
+        "label": "The name of the pointer."
+      }
+    ]
+  }
+}

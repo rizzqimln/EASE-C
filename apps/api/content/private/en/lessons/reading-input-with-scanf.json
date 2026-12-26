@@ -1,0 +1,53 @@
+{
+  "slug": "reading-input-with-scanf",
+  "answers": {
+    "predict": {
+      "correct": "three",
+      "feedback": {
+        "three": "Correct. `scanf` stores 3 in `cups`, and the check `== 1` sees that one value was read.",
+        "zero": "Not quite. `cups` starts at 0, but `scanf` replaces it with the value it reads.",
+        "nothing": "Not quite. A missing new line only keeps the next output on the same line; it does not stop `printf` from printing."
+      }
+    },
+    "explain": {
+      "correct": "address",
+      "feedback": {
+        "address": "Correct. Passing `&cups` gives `scanf` the location to write into.",
+        "prints": "Not quite. `printf` with `%d` prints the value stored in `cups`.",
+        "convert": "Not quite. `&` takes an address. It does not change the value's type.",
+        "optional": "Not quite. Without `&`, `scanf` receives the value instead of an address and cannot store the result safely."
+      }
+    },
+    "review": {
+      "correct": "correct",
+      "feedback": {
+        "correct": "Correct. The type comes first, then the name, then the starting value after `=`.",
+        "swapped": "Not quite. In C the type goes before the variable name.",
+        "missing-name": "Not quite. The variable name must come right after the type, before `=`."
+      }
+    }
+  },
+  "tests": [
+    {
+      "input": "17\n",
+      "expectedOutput": "Age: Next year: 18\n",
+      "hidden": false
+    },
+    {
+      "input": "21\n",
+      "expectedOutput": "Age: Next year: 22\n",
+      "hidden": false
+    },
+    {
+      "input": "0\n",
+      "expectedOutput": "Age: Next year: 1\n",
+      "hidden": true
+    },
+    {
+      "input": "99\n",
+      "expectedOutput": "Age: Next year: 100\n",
+      "hidden": true
+    }
+  ],
+  "referenceSolution": "#include <stdio.h>\n\nint main(void) {\n    int age;\n    printf(\"Age: \");\n    if (scanf(\"%d\", &age) == 1) {\n        printf(\"Next year: %d\\n\", age + 1);\n    }\n    return 0;\n}"
+}

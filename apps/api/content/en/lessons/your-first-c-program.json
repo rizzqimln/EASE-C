@@ -1,0 +1,64 @@
+{
+  "slug": "your-first-c-program",
+  "title": "Your First C Program",
+  "summary": "Learn how a C program starts in main, prints text with printf, and returns control to the operating system.",
+  "estimatedMinutes": 7,
+  "idea": {
+    "paragraphs": [
+      "A C program is a short list of instructions that runs from top to bottom inside `main()`. When you press Run, the computer starts at the first statement inside `main()`.",
+      "`printf` prints the characters inside double quotation marks. The `\\n` at the end moves the cursor to a new line, so the next output starts fresh.",
+      "`#include <stdio.h>` brings in the declarations for input and output. `return 0;` tells the operating system that the program finished normally."
+    ],
+    "workedExample": {
+      "filename": "main.c",
+      "code": "#include <stdio.h>\n\nint main(void) {\n    printf(\"Hello, C!\\n\");\n    return 0;\n}",
+      "output": "Hello, C!\n"
+    },
+    "note": "Every C program begins inside main(). Focus on the text inside the quotes first; the rest is the frame that lets printf run."
+  },
+  "predict": {
+    "question": "Read the worked example. What exact text appears when this program runs?",
+    "options": [
+      {
+        "id": "hello-c",
+        "label": "Hello, C!"
+      },
+      {
+        "id": "printf-line",
+        "label": "`printf(\"Hello, C!\\n\");`"
+      },
+      {
+        "id": "nothing",
+        "label": "Nothing, because `return 0;` stops the output."
+      }
+    ]
+  },
+  "apply": {
+    "prompt": "Change the `printf` line in `main.c` so the program prints two lines:\n`Hello, EASE-C!`\n`C is learnable in small steps.`\nPut `\\n` at the end of each line and leave the rest of the frame in place.",
+    "starterCode": "#include <stdio.h>\n\nint main(void) {\n    printf(\"Hello, C!\\n\");\n    return 0;\n}",
+    "runInput": "",
+    "hints": [
+      "Which characters inside the quotation marks does `printf` print, and where does `\\n` move the cursor?",
+      "You need two separate `printf` lines, one for each sentence. Keep the semicolon at the end of each line.",
+      "The first line prints `Hello, EASE-C!` followed by `\\n`, and the second prints `C is learnable in small steps.` followed by `\\n`."
+    ]
+  },
+  "explain": {
+    "question": "Why does `main()` end with `return 0;`?",
+    "options": [
+      {
+        "id": "finished",
+        "label": "It tells the operating system the program finished without an error."
+      },
+      {
+        "id": "prints-zero",
+        "label": "It prints the number 0 after the greeting."
+      },
+      {
+        "id": "newline",
+        "label": "It adds a new line at the end of the output."
+      }
+    ]
+  },
+  "review": null
+}

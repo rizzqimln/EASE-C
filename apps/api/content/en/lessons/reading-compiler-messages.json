@@ -1,0 +1,54 @@
+{
+  "slug": "reading-compiler-messages",
+  "title": "Reading Compiler Messages",
+  "summary": "Read a compiler message, find the line it names, and fix one error at a time.",
+  "estimatedMinutes": 8,
+  "idea": {
+    "paragraphs": [
+      "A compiler error names a file, a line, a column, and a short reason. Read the first error first; later errors are often caused by the first one.",
+      "A missing semicolon makes the compiler expect the end of a statement. An undeclared name means the compiler has not seen a declaration with that spelling yet.",
+      "The message points near the problem, not always at the exact character. Check the line it names and the line just before it."
+    ],
+    "workedExample": {
+      "filename": "main.c",
+      "code": "#include <stdio.h>\n\nint main(void) {\n    printf(\"Line one\\n\");\n    printf(\"Line two\\n\");\n    return 0;\n}",
+      "output": "Line one\nLine two\n"
+    },
+    "note": "Fix only the first error, then run again. The second error sometimes disappears with it."
+  },
+  "predict": {
+    "question": "This code does not compile:\n`printf(\"Ready\\n\")`\n`return 0;`\nWhich change fixes the first error?",
+    "options": [
+      { "id": "semicolon", "label": "Add a semicolon after `printf(\"Ready\\n\")`." },
+      { "id": "comma", "label": "Replace the comma after `printf` with a period." },
+      { "id": "header", "label": "Remove `#include <stdio.h>`." }
+    ]
+  },
+  "apply": {
+    "prompt": "The starter code has two mistakes that stop it from compiling. Fix them so the program prints:\n`Errors point to a line.`\n`Fix one at a time.`",
+    "starterCode": "#include <stdio.h>\n\nint main(void) {\n    printf(\"Errors point to a line.\\n\")\n    prntf(\"Fix one at a time.\\n\");\n    return 0;\n}",
+    "runInput": "",
+    "hints": [
+      "What does the compiler expect at the end of the first `printf` statement?",
+      "Look at the end of each `printf` line. Every statement needs a semicolon, and one function name is misspelled.",
+      "Add `;` after the first `printf(...)` and correct the second function name to `printf`."
+    ]
+  },
+  "explain": {
+    "question": "A compiler message says `main.c:5:5: error: 'prntf' was not declared in this scope`. What is the most likely fix?",
+    "options": [
+      { "id": "spelling", "label": "Correct the function name on line 5 to `printf`." },
+      { "id": "semicolon", "label": "Add a semicolon to line 4." },
+      { "id": "return", "label": "Remove `return 0;` from the program." }
+    ]
+  },
+  "review": {
+    "source": { "slug": "your-first-c-program", "title": "Your First C Program" },
+    "question": "Which line belongs at the top of a C program that uses `printf`?",
+    "options": [
+      { "id": "stdio", "label": "`#include <stdio.h>`" },
+      { "id": "main", "label": "`int main(void)`" },
+      { "id": "return", "label": "`return 0;`" }
+    ]
+  }
+}

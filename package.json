@@ -1,0 +1,22 @@
+{
+  "name": "ease-c",
+  "private": true,
+  "version": "0.4.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "workspaces": [
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "node scripts/dev.js",
+    "build": "npm run build --workspace @ease-c/web",
+    "test": "node --test \"apps/api/test/*.test.js\" \"apps/web/test/*.test.js\"",
+    "validate:content": "node scripts/validate-content.js",
+    "test:e2e": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1"
+  }
+}
