@@ -1,0 +1,86 @@
+name: CI
+
+on:
+  push:
+    branches: [master, main]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      run_provider_check:
+        description: Run content validation against OnlineCompiler.io gcc-15
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Test, validate, build, and E2E
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run unit and API tests
+        run: npm test
+
+      - name: Validate lesson content (structural and local gcc)
+        run: npm run validate:content
+
+      - name: Build frontend
+        run: npm run build
+
+      - name: Verify production bundle has no server secrets
+        run: |
+          if grep -rnE "SUPABASE_SECRET_KEY|ONLINECOMPILER_API_KEY|GUEST_COOKIE_SECRET|USAGE_TOKEN|sb_secret_[A-Za-z0-9_-]{10,}" apps/web/dist; then
+            echo "Found forbidden server secret reference in apps/web/dist"
+            exit 1
+          fi
+
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Run Playwright smoke tests
+        run: npm run test:e2e
+
+      - name: Upload Playwright report on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-test-results
+          path: test-results/
+          retention-days: 7
+
+  runner-check:
+    name: Pre-release OnlineCompiler.io check
+    if: github.event_name == 'workflow_dispatch' && inputs.run_provider_check == true
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Validate all lessons on gcc-15
+        env:
+          ONLINECOMPILER_API_KEY: ${{ secrets.ONLINECOMPILER_API_KEY }}
+        run: npm run validate:content -- --require-runner
